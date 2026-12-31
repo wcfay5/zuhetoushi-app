@@ -1,2 +1,3 @@
 *.html -text
 app.json -text
+*.apk binary
