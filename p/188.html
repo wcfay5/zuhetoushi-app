@@ -1498,6 +1498,7 @@ svg .endD{fill:var(--accent)!important;stroke:var(--surface);stroke-width:2}
 @media (min-width:761px){.mBr{display:none}}
 #sens th:nth-child(4){white-space:nowrap}
 @media (max-width:400px){table:has(>#seBody) :is(td,th):not(#_),table:has(>#wdSensBody) :is(td,th):not(#_){padding-left:3px;padding-right:3px}table:has(>#seBody) :is(td,th):first-child:not(#_),table:has(>#wdSensBody) :is(td,th):first-child:not(#_){padding-left:10px}table:has(>#seBody) :is(td,th):last-child:not(#_),table:has(>#wdSensBody) :is(td,th):last-child:not(#_){padding-right:10px}}
+@media screen and (max-width:400px){:root[data-fs=x] .scroll table:has(>#ngBody):not(#_):not(#_) tbody tr{grid-template-columns:auto auto auto;justify-content:space-between;column-gap:8px}}
 </style>
 <script>/* 426 字号:画面出现之前按比例放大,图里的字不动 */
 function fsSet(z){
@@ -3861,12 +3862,12 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
 
   <section id="dates">
     <h2>美股日历</h2>
-    <p class="lead">休市、美联储、通胀和就业数据、基金分红、你的定投日,都换成了新加坡时间。北京时间一样。</p>
+    <p class="lead">休市、美联储、通胀和就业数据、基金分红、你的定投日,<span id="evTz">都换成了新加坡时间。北京时间一样。</span></p>
     <div class="readout" id="evNote"></div>
     <div class="lhC evC" role="group" aria-label="只看哪一类" style="margin-top:14px"><button class="btn" type="button" data-ev="all">全部</button><button class="btn" type="button" data-ev="me">分红定投</button><button class="btn" type="button" data-ev="hol">休市</button><button class="btn" type="button" data-ev="fed">美联储</button><button class="btn" type="button" data-ev="eco">数据财报</button></div>
     <div id="evBody"></div>
     <p style="margin:14px 0 0"><button class="btn" type="button" id="evMore">看一整年</button></p>
-    <p class="note" style="margin-top:14px">平时的开盘时间:冬天(11 月到 3 月)晚上 10:30 到早上 5:00,夏天(3 月到 11 月)晚上 9:30 到早上 4:00。这些日子不用你做什么,只是让你知道当天为什么动、为什么不开门。「加到日历」会打开谷歌日历的新建页面,标题和时间已经填好,由你自己点保存。</p>
+    <p class="note" style="margin-top:14px"><span id="evOp">平时的开盘时间:冬天(11 月到 3 月)晚上 10:30 到早上 5:00,夏天(3 月到 11 月)晚上 9:30 到早上 4:00。</span>这些日子不用你做什么,只是让你知道当天为什么动、为什么不开门。「加到日历」会打开谷歌日历的新建页面,标题和时间已经填好,由你自己点保存。</p>
     <p class="note">来源,2026-12-28 核对:休市是纽约证券交易所 12 月 22 日的公告(2027 到 2029 年),再往后按交易所的固定规则推算,交易所临时加的休市推不出来;利率会议是美联储 11 月 12 日改过的 2027 年日程,十月那次只谈策略,不公布利率;通胀和就业是美国劳工统计局的 2027 年日程;SGOV 是贝莱德的分红日程;台积电是公司投资者关系网站。VOO、QQQ、SMH 的 2027 年分红日期还没公布,写的是往年的大概时间。这些日期都可能再改。</p>
   </section>
 
@@ -4023,7 +4024,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
 
   <section id="roadmap">
     <h2>路线图</h2>
-    <p class="lead">前一百八十五轮做完了七百一十七项。下面是下一轮准备做的,按对你最有用的顺序排。</p>
+    <p class="lead">前一百八十八轮做完了七百三十三项。下面是下一轮准备做的,按对你最有用的顺序排。</p>
 <script type="text/html" id="rmT">
     <details>
       <summary>已完成的 230 项</summary>
@@ -4369,7 +4370,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       </ol>
     </div>
     </details>
-    <h3>第一百八十六轮(下一轮)</h3>
+    <h3>第一百八十九轮(下一轮)</h3>
     <div class="panel" style="padding:4px 18px;margin-top:10px">
       <ol class="road">
         <li><span class="n">238</span><div><b>一月初的季度更新</b><span class="d">换上 12 月底的持仓、2026 全年收益和新的股息率,补 12 月的真实走势,把 2026 年加进长历史。要等一月的数据公布。</span></div><span class="chip plan">计划中</span></li>
@@ -4379,6 +4380,45 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       </ol>
       </div>
     <details style="margin-top:16px" open>
+      <summary>第一百八十八轮(七项已完成)</summary>
+      <div class="panel" style="padding:4px 18px;margin-top:10px">
+      <ol class="road">
+        <li><span class="n">731</span><div><b>没设每月定投，就不再叫你定投</b><span class="d">原来每月金额是 0，日历提醒里还有「本月定投」，复制出来会每个月响一次；首页写的是「打过勾了」。现在不生成这条提醒，首页写明不用做。没有持仓时，每月流程也不再叫你去更新市值。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">732</span><div><b>目标里没有股票，不再说你重仓英伟达</b><span class="d">全放短期国债或比特币的配比，原来会写「NVDA 约占 0.0%，都来自 SMH」。现在直说没有股票基金，谈不上买重、分行业。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">733</span><div><b>波动很小的配比，不再写「跌 -3% 以上」</b><span class="d">最差的年份其实没亏，原来会写成「跌 -3% 以上，约 -$434」，回撤写「-0%」。现在写「也不亏，只是涨不到 2.9%」和「不到 1%」。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">734</span><div><b>波动很大的配比，解释不再和数字相反</b><span class="d">数字明明是每月投亏钱的可能更小、攒着投也没吃亏，下面的解释却按一般情况写，说反了。现在跟着算出来的数走。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">735</span><div><b>和 VOO 比，漏记分红会说清楚</b><span class="d">VOO 那边算了股息，你的分红没记，比出来就会显得少。现在写明有几笔没记，点一下去补。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">736</span><div><b>下滑路径填反了会提醒</b><span class="d">目标年份的配比比现在还猛时，会说这和「越来越稳」相反，要调高 SGOV。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">737</span><div><b>比较批次，先打开你有的那只</b><span class="d">原来总是先看 VOO，没买 VOO 的人看到的是「没有持仓」。不分红的基金，股息税和再投资两页也不再列一串 $0。</span></div><span class="chip good">已完成</span></li>
+      </ol>
+      </div>
+    </details>
+    <details style="margin-top:16px">
+      <summary>第一百八十七轮(三项已完成)</summary>
+      <div class="panel" style="padding:4px 18px;margin-top:10px">
+      <ol class="road">
+        <li><span class="n">728</span><div><b>两台设备同时记，首页股数自己补齐</b><span class="d">手机和电脑差不多同时记、删同一只基金时，买卖记录都在，首页股数却可能少算一笔。现在等两边都存好以后，会按记录把那一只补齐，并写明从多少股改到多少股，可以撤销。你自己手改过的股数不会动。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">729</span><div><b>拆股以后，「改回去」不会再失灵</b><span class="d">基金拆股，又撤销、重新确认几次以后，股数的小数会差一点点。原来点「改之前的」放回旧记录，会说这一笔后来又改过，不肯动。现在这点误差不算改过。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">730</span><div><b>特大字号下，净资产逐年表的字不再缩小</b><span class="d">手机选了特大字号时，这张表原来会缩小 6% 才放得下。现在每列按内容分宽度，字保持原来的大小。</span></div><span class="chip good">已完成</span></li>
+      </ol>
+      </div>
+    </details>
+    <details style="margin-top:16px">
+      <summary>第一百八十六轮(六项已完成)</summary>
+      <div class="panel" style="padding:4px 18px;margin-top:10px">
+      <ol class="road">
+        <li><span class="n">722</span><div><b>出国时，开盘时间跟着手机走</b><span class="d">原来不管人在哪里，开盘收盘、美联储和数据公布的时间都按新加坡写，又没说明。在纽约晚上 11 点半打开，会说“今晚 22:30 开盘”。现在按手机的时区换算，加到谷歌日历的也一样。在新加坡和中国，显示的和原来相同。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">723</span><div><b>拆股以后放回旧记录，股数不再少一半</b><span class="d">先删一笔、后来基金拆股、再把那笔放回来，原来会按拆股前的股数放。现在会折好再放。放回旧的持仓也一样。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">724</span><div><b>拆股以后恢复默认，不会忘记拆过</b><span class="d">原来点「恢复全部默认设置」会把拆股的记录一起清掉，下次又问一遍，再点「是」股数就多乘一次。现在会留着。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">725</span><div><b>补记拆股前的买卖，会自动折算</b><span class="d">对账单、表格、一句话、手动补记，还有合并旧备份，写的要是拆股前的股数和价格，会折成拆股后的再记，并告诉你折成了多少。原来会少算股数，合并旧备份还会多出一笔。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">726</span><div><b>漏记的分红，点一下就到</b><span class="d">首页说「有几笔分红可能还没记」，点过去直接打开要填的单子。股息页也先说有几笔没记，再说别的。</span></div><span class="chip good">已完成</span></li>
+        <li><span class="n">727</span><div><b>定投日已经收盘，照实说</b><span class="d">定投当天美股已经收盘的，会说已经收盘，不再写开盘时间。人民币几乎没变时，也不写「多 0 元」。</span></div><span class="chip good">已完成</span></li>
+      </ol>
+      </div>
+    </details>
+    <details style="margin-top:16px">
+      <summary>更早的各轮(第 63 到 185 轮)</summary>
+    <details style="margin-top:16px">
       <summary>第一百八十五轮(五项已完成)</summary>
       <div class="panel" style="padding:4px 18px;margin-top:10px">
       <ol class="road">
@@ -4417,8 +4457,6 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       </ol>
       </div>
     </details>
-    <details style="margin-top:16px">
-      <summary>更早的各轮(第 63 到 182 轮)</summary>
     <details style="margin-top:16px">
       <summary>第一百八十二轮(六项已完成)</summary>
       <div class="panel" style="padding:4px 18px;margin-top:10px">
@@ -5731,10 +5769,13 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     </details>
     </details>
     <h3>维护记录</h3>
-    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 185。删错、改错都能找回来：删完下面有「撤销」，过后在「备份」页的「最近删掉和改过的」里也能放回去，留 60 天，只放在这台设备上。</div>
-    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 184。一句话记账听得懂更多说法，一行可以写几只，从券商 App 复制的成交详情可以整段贴。核对时不用左右滑。买卖记在美股不开门的日子会问一句。对账单的平台费会算进手续费。术语表多了 15 个词。</div>
+    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 188。换了十种人来用：退休不投了的、刚开始的、只买一只的、全放短期国债的、全放比特币的、欠债比资产多的、已经达标的、还没定目标的，每人把 81 页读一遍。数字都对得上，有十多处话说得不合身份，改好了。</div>
+    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 187。写了个程序随机乱点：记、删、改、导入、撤销、拆股、换备份、刷新，打乱顺序连着做几十步，每一步都和另一本账对；再让两台设备一起乱记，中间断网又连上。查出两处会让股数对不上、放不回去的，都修好了。</div>
     <details style="margin-bottom:10px">
       <summary>更早的维护记录</summary>
+    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 186。让它连着过了一年：每月定投、分红、换收盘价，平淡、大跌、大涨三种行情各走一遍，每个月和另算的一本账对。修好了拆股以后放回、导入、恢复默认会算错股数的几处，出国时的开盘时间也跟着手机走。</div>
+    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 185。删错、改错都能找回来：删完下面有「撤销」，过后在「备份」页的「最近删掉和改过的」里也能放回去，留 60 天，只放在这台设备上。</div>
+    <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 184。一句话记账听得懂更多说法，一行可以写几只，从券商 App 复制的成交详情可以整段贴。核对时不用左右滑。买卖记在美股不开门的日子会问一句。对账单的平台费会算进手续费。术语表多了 15 个词。</div>
     <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 183。这一版拿四个假账户看不顺的时候页面会怎么说:大跌四成、漏投两个月、收盘价断更、跨年第一天。改了复盘和月报里那个会被放大的百分比,复盘里能看到每个月、每只基金赚了还是亏了。</div>
     <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 182。这一版把每个按钮、下拉框和勾选框都点了一遍,又提前走到4 月看页面会怎么说,把几处前后不一致的改好。记卖出时能看到手里有几股、赚了多少。</div>
     <div class="panel" style="padding:12px 18px;margin-bottom:10px;font-size:14px"><strong>2027-01-01</strong> 版本 181。这一版把 200 多个能填数字的格子都试了一遍空白、0、负数和特别大的数,又把定投那天的步骤从头走了一遍。修好了分两次买时第二次填成整月的钱,还有汇率清空后按 1 算的问题。</div>
@@ -5790,7 +5831,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   <nav class="vwFoot" id="vwFoot" aria-label="上一个和下一个工具"></nav>
 
   <footer role="group">
-    <p class="sm" id="verNote">版本 185(2027-01-01)。<a class="lk" href="#roadmap">看更新记录</a></p>
+    <p class="sm" id="verNote">版本 188(2027-01-01)。<a class="lk" href="#roadmap">看更新记录</a></p>
     <p class="sm" id="zhUp" hidden><span id="zhMsg" role="status"></span> <button class="btn" type="button" data-zh="up" id="zhBtn" style="min-height:44px">检查更新</button></p>
     <p class="sm" id="syncNote">数据暂时只保存在这个浏览器里,清除浏览器数据会丢失。</p>
     <p>本页只用于学习和自我记录,不构成投资建议。历史情景、基金内占比、波动率和相关系数都是近似值或假设值,请以基金官网和券商数据为准。</p>
@@ -6294,11 +6335,52 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     return hit?r:d;
   }
   /* 收到云端的设置 */
+  /* 729 两台设备差不多同时记、删同一只:买卖记录都在,首页股数合并时只能留一边的。把没算进去的那份记下来,
+     等两边都安静了,重新读一次云端;首页股数正好差这一份,才按记录补齐。对不上这个数的(比如你手改过首页)一律不动,照旧提醒 */
+  var HL={m:{},t:null,n:0};
+  function hlAdd(t,d){if(!dbOn||gst||!(Math.abs(d)>1e-6))return;var L=HL.m[t]=HL.m[t]||[];if(L.some(function(x){return Math.abs(x-d)<1e-6;}))return;L.push(d);if(L.length>10)L.shift();HL.n=0;hlSoon();}
+  /* 已经撞上的那几只,之后别处再记再删,也可能没算进首页,一起留着比 */
+  function hlTx(a){
+    var k=Object.keys(HL.m),b;if(!k.length){S.tx=a;return;}
+    b=k.map(function(t){return txNet(t);});S.tx=a;k.forEach(function(t,i){hlAdd(t,txNet(t)-b[i]);});
+  }
+  function hlSoon(){if(!Object.keys(HL.m).length)return;clearTimeout(HL.t);HL.t=setTimeout(hlGo,4000);}
+  function hlGap(t){var h=S.sh[t]>0?S.sh[t]:0,n=Math.max(0,txNet(t));return Math.abs(h-n)<=Math.max(0.0015,h*0.0005)?0:n-h;}
+  function hlFit(L,g){for(var i=1,j,s;i<1<<L.length;i++){for(s=0,j=0;j<L.length;j++)if(i>>j&1)s+=L[j];if(Math.abs(s-g)<=0.0004)return true;}return false;}
+  function hlGo(){
+    if(gst||!dbOn)return;
+    if(sv.pend||sv.busy||saveTimer||snP||nwN||bakBusy||tb||(HM.open&&HM.v)){hlSoon();return;}
+    fresh().then(function(){
+      if(sv.pend||sv.busy||snP){hlSoon();return;}
+      var k=null,o=[];
+      Object.keys(HL.m).forEach(function(t){var g=hlGap(t);if(g&&hlFit(HL.m[t],g))o.push({t:t,a:S.sh[t]>0?S.sh[t]:0});});
+      Object.keys(HL.m).forEach(function(t){if(!hlGap(t))delete HL.m[t];});
+      if(!o.length){if(++HL.n>2)HL.m={};else hlSoon();return;}
+      k=stSnap();
+      o.forEach(function(x){var n=Math.max(0,Math.round(txNet(x.t)*10000)/10000);x.b=n;S.sh[x.t]=n;S.cur[x.t]=Math.round(n*pxNow(x.t)*100)/100;delete HL.m[x.t];});
+      if(!S.pxd)S.pxd=S.asof;S.asof=S.shd=todayStr();
+      OB.sy=k;OB.sy.hl='两台设备差不多同时记了买卖,首页股数已经按记录对齐:'+o.map(function(x){return x.t+' 从 '+fmtSh(Math.round(x.a*100)/100)+' 股到 '+fmtSh(Math.round(x.b*100)/100)+' 股';}).join('、')+'。';
+      syncInputs();save();update();OB.sy.af=stSnap();
+    },hlSoon);
+  }
+  function hlSee(b,c,l,o){
+    if(!svObj(c.sh)||!svObj(l.sh)||!svObj(o.sh))return;
+    T.forEach(function(t){
+      var B=svObj(b)&&svObj(b.sh)?+b.sh[t]||0:0,C=+c.sh[t]||0,X=+l.sh[t]||0;
+      if(sv.pend&&B!==C&&B!==X&&C!==X)hlAdd(t,C-B);
+      else if((+o.sh[t]||0)!==X)sv.log.forEach(function(q){
+        if(!svObj(q.b)||!svObj(q.b.sh)||!svObj(q.a.sh)||(q.hl&&q.hl[t])||Date.now()-q.t>40000)return;
+        var e=(+q.a.sh[t]||0)-(+q.b.sh[t]||0);if(e){(q.hl=q.hl||{})[t]=1;hlAdd(t,e);}
+      });
+    });
+    hlSoon();
+  }
   function svTake(d){
     if(sv.busy){sv.hold=d;return;}
     var d0=d;d=svRace(d);if(d!==d0){sv.rs=true;sv.log=[];svPend(true);}
     var l=settingsObj(),o=sv.pend?svMerge(svAuto(sv.base,l),d,l):d;
     if(sv.pend&&svObj(o.sh)&&svObj(o.px)&&svObj(o.cur)&&svObj(l.px))T.forEach(function(t){if(o.sh[t]>0&&o.px[t]>0&&o.px[t]!==l.px[t])o.cur[t]=Math.round(o.sh[t]*o.px[t]*100)/100;});
+    hlSee(sv.base,d,l,o);
     if(canon(o)!==canon(l)){applySettings(o);stPut();if(!wlSnapSeen){wlSnapSeen=true;wlBase=null;}syncInputs();update();}
     svBase(d0);
     if(sv.pend){if(canon(settingsObj())===canon(d0)){svPend(false);sv.rs=false;}else if(!saveTimer)svSoon(300);}
@@ -6423,7 +6505,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     function good(x){return x&&!(x.metadata&&x.metadata.fromCache);}
     return nw(Promise.all([txRef.get().catch(no),settingsRef.get().catch(no)])).then(function(g){
       var d,a,ch=false;if(gst||tb)return;
-      if(good(g[0])&&q===txSeq&&!snP){a=txDocs(g[0]);if(canon(a)!==canon(S.tx)){S.tx=a;ch=true;try{localStorage.setItem(TXSTORE,JSON.stringify(a));}catch(e){}}}
+      if(good(g[0])&&q===txSeq&&!snP){a=txDocs(g[0]);if(canon(a)!==canon(S.tx)){hlTx(a);ch=true;try{localStorage.setItem(TXSTORE,JSON.stringify(a));}catch(e){}}}
       if(good(g[1])&&g[1].exists&&!bz&&!sv.busy&&tk===sv.tok){d=JSON.parse(JSON.stringify(g[1].data()));if(canon(d)!==canon(sv.base))svTake(d);}
       if(ch)update();
     });
@@ -6976,7 +7058,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('ovBars').innerHTML=tp.map(function(r){return '<div class="ovB"><span>'+(/^[A-Za-z]/.test(r.name)?r.name:r.name.replace('(A+C)','').replace('(ADR)',''))+'</span><span class="t">'+['c-voo','c-qqq','c-smh'].map(function(k,i){return r.parts[i]>0?'<i class="'+k+'" style="width:'+(max>0?r.parts[i]/max*100:0).toFixed(1)+'%"></i>':'';}).join('')+'</span><b>'+pc(r.c,1)+'</b></div>';}).join('');
     $('ovTotal').textContent=pc(tot,1);
     var top=rows.slice().sort(function(a,b){return b.c-a.c;})[0];
-    $('ovNote').innerHTML='<strong>'+top.k+'('+top.name+')</strong>穿透后约占整个组合的 <strong>'+pc(top.c,1)+'</strong>,'+(top.parts.filter(function(x){return x>0.04;}).length<2?'都来自 '+(top.parts[0]>0.04?'VOO':top.parts[1]>0.04?'QQQ':'SMH'):'其中 '+['VOO','QQQ','SMH'].map(function(t,i){return top.parts[i]>0.04?t+' 贡献 '+pc(top.parts[i],1):'';}).filter(Boolean).join(','))+'。表里 '+NAMES.length+' 家公司合计占组合 '+pc(tot,1)+'。';
+    $('ovNote').innerHTML=top.c<0.05?'<strong>你的目标里没有股票基金,谈不上买重。</strong>重仓公司只看 VOO、QQQ、SMH 这三只。':'<strong>'+top.k+'('+top.name+')</strong>穿透后约占整个组合的 <strong>'+pc(top.c,1)+'</strong>,'+(top.parts.filter(function(x){return x>0.04;}).length<2?'都来自 '+(top.parts[0]>0.04?'VOO':top.parts[1]>0.04?'QQQ':'SMH'):'其中 '+['VOO','QQQ','SMH'].map(function(t,i){return top.parts[i]>0.04?t+' 贡献 '+pc(top.parts[i],1):'';}).filter(Boolean).join(','))+'。表里 '+NAMES.length+' 家公司合计占组合 '+pc(tot,1)+'。';
   }
 
   function updRisk(w,rk){
@@ -7082,7 +7164,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     if(od.length)items.push('首页持仓和交易记录对不上:'+obDfT(od)+'。<a class="lk" href="#ledger">去对一下</a>');
     if(!isSample()&&hasTrades()&&!obGap().more.length){
       var dq=todayStr(),dn=DV.filter(function(x){return x[2]<=dq&&x[1]>=addD(dq,-366)&&dvAmt(x)>0&&!dvDone(x[0],x[2]);}).length+dvMiss().length;
-      if(dn)items.push('有 '+dn+' 笔分红可能还没记,赚了多少会算少一点。<a class="lk" href="#income">去看看</a>');
+      if(dn)items.push('有 '+dn+' 笔分红可能还没记,赚了多少会算少一点。<a class="lk" href="#income" data-dvgo="1">去看看</a>');
     }
     if(FD.bad.length)items.push(mdTxt(FD.bad[0].d)+'的收盘价先没用上,'+FD.bad[0].t.join('、')+' 和上次差得太多。<a class="lk" href="#home">去确认一下</a>');
     var a=ageDays(DATA_DATE);
@@ -7750,7 +7832,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var dd=ddCalc(),tx=[];
     var bg2=bigTx(-X,w);
     tx.push('你的线是 <strong>'+X+'%</strong>'+(tot>0?',按现在的市值 '+usd(tot)+',约 <strong>'+usd(tot*X/100)+'</strong>'+(S.dca.cur==='USD'?'':'(约 '+n0(tot*X/100*fx)+' '+cur.u+')'):'')+'。');
-    if(!over.length)tx.push('<strong>所有情景都在线内</strong>。最深的是「'+esc(worst.n)+'」,亏 '+Math.abs(worst.r).toFixed(1)+'%'+'。');
+    if(!over.length)tx.push('<strong>所有情景都在线内</strong>。'+(worst.r>-0.05?'最差的一个也不亏。':'最深的是「'+esc(worst.n)+'」,亏 '+Math.abs(worst.r).toFixed(1)+'%'+'。'));
     else tx.push('<strong>'+scen.length+' 个情景里有 '+over.length+' 个会越线</strong>,最深的是「'+esc(worst.n)+'」,亏 '+Math.abs(worst.r).toFixed(1)+'%'+'。');
     if(over.length){var nd=Math.max.apply(null,fix.map(function(x){var rs=x.s.SGOV||0,den=rs-x.r;return den>0?Math.min(100,Math.ceil(sgW+Math.min(1,(-X-x.r)/den)*(100-sgW)-1e-9)):101;}));tx.push(nd>100?'留再多 SGOV 也没法让所有情景都不越线。':'想让这些情景全都不越线,SGOV 要占 <strong>'+nd+'%</strong>(目标里是 '+pc(sgW,0)+')。');}
     if(simTxt)tx.push(simTxt);if(bg2)tx.push(bg2);
@@ -7851,10 +7933,10 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   function calEvents(){
     var c=CUR[S.dca.cur]||CUR.CNY,fx=S.dca.fx>0?S.dca.fx:1,n=S.cal.n,ev=[],f;
     var amt=Math.round(Math.max(0,S.dca.amt));
-    if(S.cal.dca&&(f=calFirst('dca')))ev.push({k:'dca',title:'组合透视:本月定投',desc:'按计划投入 '+n0(amt)+' '+c.u+(S.dca.cur==='USD'?'':'(约 '+usd2(amt/fx)+')')+'。买完记入交易记录,再把「每月流程」走一遍。',date:f,dates:calDcaD(n),gd:'这天美股休市的话,顺延到下一个开门的日子再买。',rule:'FREQ=MONTHLY;BYMONTHDAY='+S.cal.dom+';COUNT='+n,count:n,after:'每月 '+S.cal.dom+' 号,遇上休市会挪'});
+    if(S.cal.dca&&amt>0&&(f=calFirst('dca')))ev.push({k:'dca',title:'组合透视:本月定投',desc:'按计划投入 '+n0(amt)+' '+c.u+(S.dca.cur==='USD'?'':'(约 '+usd2(amt/fx)+')')+'。买完记入交易记录,再把「每月流程」走一遍。',date:f,dates:calDcaD(n),gd:'这天美股休市的话,顺延到下一个开门的日子再买。',rule:'FREQ=MONTHLY;BYMONTHDAY='+S.cal.dom+';COUNT='+n,count:n,after:'每月 '+S.cal.dom+' 号,遇上休市会挪'});
     /* 513 季度那次就在定投那天。两样都勾了,.ics 里合成一条,少响一次 */
     if(S.cal.q){var qd=calDcaD(Math.max(n,3)).filter(function(x){return [1,4,7,10].indexOf(+x.slice(5,7))>=0;}).slice(0,Math.max(1,Math.ceil(n/3)));
-      ev.push({k:'q',mg:!!S.cal.dca,title:'组合透视:看配比、核对假设',desc:'先看配比有没有偏离太多。再打开「假设中心」,核对收益、波动、费率、汇率,看看基金年费率有没有变。',date:qd[0],dates:qd,gd:'',rule:'FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY='+S.cal.dom+';COUNT='+qd.length,count:qd.length,after:'1、4、7、10 月定投那天'});}
+      ev.push({k:'q',mg:!!S.cal.dca&&amt>0,title:'组合透视:看配比、核对假设',desc:'先看配比有没有偏离太多。再打开「假设中心」,核对收益、波动、费率、汇率,看看基金年费率有没有变。',date:qd[0],dates:qd,gd:'',rule:'FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY='+S.cal.dom+';COUNT='+qd.length,count:qd.length,after:amt>0?'1、4、7、10 月定投那天':'1、4、7、10 月 '+S.cal.dom+' 号'});}
     if(S.cal.rb){
       if(S.rule.every>0&&(f=calFirst('rb'))){var rn=Math.max(1,Math.ceil(n/S.rule.every));ev.push({k:'rb',title:'组合透视:再平衡复查',desc:'按「再平衡规则」到了复查的时候:看各基金的偏离,需要的话用新增资金补低配,或者按执行清单调整。',date:f,rule:'FREQ=MONTHLY;INTERVAL='+S.rule.every+';COUNT='+rn,count:rn,after:'每 '+S.rule.every+' 个月'});}
     }
@@ -7899,7 +7981,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var notes=[];
     if(ev.length)notes.push('一共 <strong>'+ev.length+'</strong> 种提醒,都在当天 '+S.cal.time+' 响,总共大约 '+ev.reduce(function(a,e){return a+e.count;},0)+' 次。');
     else notes.push('还没有勾选提醒。在「改提醒」里勾上想要的。');
-    if(S.cal.dca&&S.cal.q)notes.push('季度那次和定投是同一天,复制成 .ics 文件的话合成一条。');
+    if(S.cal.dca&&!(Math.round(S.dca.amt)>0))notes.push('还没设每月定投的金额,定投这条没生成。');
+    else if(S.cal.dca&&S.cal.q)notes.push('季度那次和定投是同一天,复制成 .ics 文件的话合成一条。');
     if(S.cal.rb&&!(S.rule.every>0))notes.push('「再平衡规则」里没设定期复查,这一项没生成;去「规则」里选一个周期。');
     if(fresh)notes.push('「再平衡规则」里还没填上次再平衡的日期,定期复查这一项没生成。');
     $('calNote').innerHTML=notes.join(' ');
@@ -8050,7 +8133,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     });
     $('taxT-v').textContent=usd(tv);$('taxT-y').textContent=tv>0?pc(td/tv*100,2):'--';
     $('taxT-d').textContent=usd2(td);$('taxT-w').textContent=usd2(tw);
-    $('taxDivNote').innerHTML=tv>0?'按这些股息率,一年大约收到 <strong>'+usd2(td)+'</strong> 的股息,被预扣约 <strong>'+usd2(tw)+'</strong>('+(td>0?pc(tw/td*100,0):'0%')+'),相当于拖累收益 '+pc(tw/tv*100,2)+'。'+(!tx.sgov&&S.cur.SGOV*tx.yld.SGOV*tx.rate>50?'其中 SGOV 的 <strong>'+usd2(S.cur.SGOV*tx.yld.SGOV/100*tx.rate/100)+'</strong> 多半能在第二年退回来,看下面的说明。':'')+'':'「再平衡」里还没有市值。';
+    $('taxDivNote').innerHTML=tv>0&&td<0.005?'你现在拿的基金都不分红,没有股息税。':tv>0?'按这些股息率,一年大约收到 <strong>'+usd2(td)+'</strong> 的股息,被预扣约 <strong>'+usd2(tw)+'</strong>('+(td>0?pc(tw/td*100,0):'0%')+'),相当于拖累收益 '+pc(tw/tv*100,2)+'。'+(!tx.sgov&&S.cur.SGOV*tx.yld.SGOV*tx.rate>50?'其中 SGOV 的 <strong>'+usd2(S.cur.SGOV*tx.yld.SGOV/100*tx.rate/100)+'</strong> 多半能在第二年退回来,看下面的说明。':'')+'':'「再平衡」里还没有市值。';
     var us=0;T.forEach(function(t){if(t==='IBIT'&&!tx.ibit)return;us+=S.cur[t];});
     var tax=estateTax(us);
     $('taxEstNote').innerHTML='按「再平衡」里的市值,美国资产合计 <strong>'+usd(us)+'</strong>'+(tx.ibit?'':'(没计入 IBIT)')+'。'+
@@ -8613,8 +8696,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var cm=S.flow.m,mon=+cm.slice(5,7),steps=[],i;
     var ag=(S.asof&&DATE_RE.test(S.asof))?S.asof:null,sample=isSample();
     var pxA=!sample&&!!ag&&hasTrades()&&!!S.pxd&&navFree();
-    steps.push({k:'px',t:sample?'填上真实持仓':'更新市值和现价',to:sample?'#home':'#rebalance',toL:sample?'去首页填':'去再平衡',auto:!!(ag&&ag.slice(0,7)===cm)||pxA,
-      s:pxA&&ag.slice(0,7)!==cm?'价格自动换到了 '+mdTxt(S.pxd)+'的收盘价,不用动。股数跟着交易记录走,和券商账户里对不上再去改。':ag?(ag.slice(0,7)===cm?'持仓是 '+ag+' 更新的'+(S.pxd&&S.pxd!==ag?',价格是 '+S.pxd+' 的':'')+'。':'上次更新是 '+ag+'('+ageDays(ag)+' 天前),照券商账户里的数字更新。'):(sample?'还是示例数字,换成券商账户里的真实数据。':'还没记过日期,更新一次。')});
+    steps.push({k:'px',t:sample?'填上真实持仓':'更新市值和现价',to:sample?'#home':'#rebalance',toL:sample?'去首页填':'去再平衡',auto:!!(ag&&ag.slice(0,7)===cm)||pxA||(!sample&&!(totalCur()>0)),
+      s:!sample&&!(totalCur()>0)?'现在没有持仓,不用更新。':pxA&&ag.slice(0,7)!==cm?'价格自动换到了 '+mdTxt(S.pxd)+'的收盘价,不用动。股数跟着交易记录走,和券商账户里对不上再去改。':ag?(ag.slice(0,7)===cm?'持仓是 '+ag+' 更新的'+(S.pxd&&S.pxd!==ag?',价格是 '+S.pxd+' 的':'')+'。':'上次更新是 '+ag+'('+ageDays(ag)+' 天前),照券商账户里的数字更新。'):(sample?'还是示例数字,换成券商账户里的真实数据。':'还没记过日期,更新一次。')});
     var navs=S.nav.filter(validNav).sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);}),ln=navs[navs.length-1],inM=!!(ln&&ln.date.slice(0,7)===cm);
     steps.push({k:'nav',t:'记一笔账户净值',to:'#nav',toL:'去净值',auto:inM||navFree()||!sample&&!(totalCur()>0),
       s:!inM&&!sample&&!(totalCur()>0)?'现在没有持仓,不用记。':!inM&&navFree()?'按 '+mdTxt(S.pxd||S.asof)+'的收盘价自动算是 '+usd(totalCur())+',不用记。':ln?(inM?'本月已记 '+ln.date+','+usd(ln.value)+'。':'上一条是 '+ln.date+'('+ageDays(ln.date)+' 天前),'+usd(ln.value)+'。'):'还没有净值记录,先记一笔。'});
@@ -9076,6 +9159,10 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   }
   document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-dvk');if(!k||!DVF.v[k])return;DVF.v[k][e.target.getAttribute('data-f')]=e.target.value;dvMMsg('');dvMSum();});
   document.addEventListener('submit',function(e){if(e.target.id!=='dvMF')return;e.preventDefault();dvMSave();});
+  document.addEventListener('click',function(e){
+    if(!(e.target.closest&&e.target.closest('[data-dvgo]')))return;
+    setTimeout(function(){var d=$('dvM');if(!d||d.hidden||!vs('income'))return;d.open=true;try{$('dvNote').scrollIntoView({block:'start'});$('dvMS').focus({preventScroll:true});}catch(x){}},350);
+  });
   function dvMissT(){
     var M=dvMiss(),by={},o='';if(!M.length)return '';
     M.forEach(function(x){(by[x.t]=by[x.t]||[]).push(x);});
@@ -9151,11 +9238,11 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     if(d.tot.n){
       p.push('累计收到股息 <strong>'+usd2(d.tot.sum)+'</strong>('+d.tot.n+' 笔,最早 '+d.tot.first+')。近 12 个月 <strong>'+usd2(d.r12)+'</strong>'+
         (d.ytd>0?',其中今年已收 '+usd2(d.ytd):'')+(d.cost>0&&d.r12h>0?';相对现在持有部分的成本 '+usd(d.cost)+',成本收益率约 <strong>'+pc(d.r12h/d.cost*100,2)+'</strong>':'')+'。');
-    }else p.push('还没有股息记录。在「交易记录」里点开「手动记一笔」,类型选「股息」,填上到账金额,这里就会按基金、按年、按月汇总。');
+    }else p.push('<strong>还没有股息记录。</strong>'+(dvMiss().length?'可能有 <strong>'+dvMiss().length+'</strong> 笔已经到账,在<a class="lk" href="#income" data-dvgo="1">下面的单子</a>里照券商填上金额,一次就能记完。':'在「交易记录」里点开「手动记一笔」,类型选「股息」,填上到账金额,这里就会按基金、按年、按月汇总。'));
     if(d.eg>0){
       var dp=S.dca.amt>0?dvPlanSum(cfMonths()):null;p.push('现在手里这些,一年大约收到税后 <strong>'+usd2(d.en)+'</strong>(税前 '+usd2(d.eg)+')。'+(dp&&dp.n>0?'每个月照计划接着买的话,'+cfMonths()[0]+' 到 '+cfMonths()[11]+' 大约收到税后 <strong>'+usd2(dp.n)+'</strong>,每个月多少看<a class="lk" href="#cashcal">现金流日历</a>。':''));
     }else if(d.tot.n)p.push('现在没有持仓市值,没法估计未来的股息。');
-    if(dvMiss().length)p.push('有几笔分红可能没记,上面的合计会偏少,见下面。');
+    if(d.tot.n&&dvMiss().length)p.push('还有 '+dvMiss().length+' 笔分红可能没记,上面的合计会偏少,<a class="lk" href="#income" data-dvgo="1">去补上</a>。');
     if(d.fut>0)p.push('有 '+d.fut+' 笔股息的日期在今天之后,没有算进来。');
     $('incNote').innerHTML=p.join(' ');
   }
@@ -10082,7 +10169,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     function render(res){
       goalLast={p:res.p*100,a:Math.round(targetLoc),y:S.goal.years,b:gEnd(S.goal.years,gFrom()),c:curLoc,me:projAt(init,monthly,mu,M)*fx,r:S.real?1:0,q:{mu:mu,sd:sd,init:init,tgtN:tgtN,M:M,monthly:monthly,fx:fx,target:target,years:years}};gtAutoRec();updGtrack();refreshTexts();
       var n9=res.need[2],l9=n9>0?Math.ceil(n9*fx/(n9*fx<200?1:10))*(n9*fx<200?1:10):0;
-      $('goalNote').innerHTML=(init>=target-0.005?'<strong>现在有 '+usd(init)+',已经超过目标 '+n0(targetLoc)+' '+c.u+'。</strong>'+lenTxt(M)+'后还在目标以上的把握'+yq(res.p*100)+ppT(res.p*100,0)+'。可以在下面换一个新目标,或者看看<a class="lk" href="#glide">临近时怎么降风险</a>。':'<strong>'+lenTxt(M)+(gGo()?'内':'')+'到 '+n0(targetLoc)+' '+c.u+',把握'+yq(res.p*100)+''+ppT(res.p*100,0)+'。</strong>')+gByTx()+(n9===null?'照这些假设,投多少都到不了九成把握,可以把年限放长或目标放低。':n9===0?'不再投钱也有九成把握。':l9>curLoc?'想要九成把握,每月要投 '+n0(l9)+' '+c.u+',比现在多 '+n0(l9-curLoc)+' '+c.u+'。':'每月投 '+n0(l9)+' '+c.u+'就有九成把握,你现在投 '+n0(curLoc)+' '+c.u+'。')+(goalSmp()?'目标还是示例数字,在下面改成你自己的。':'')+'<br>目标约合 '+usd(target)+',按每月 '+n0(curLoc)+' '+c.u+'算。'+(init>0?'已经算上现有的 '+usd(init)+'。':(isSample()?'这是从零开始算的,填好真实持仓后会算上已有的钱。':(totalCur()>0?'这是从零开始算的,没算你已有的 '+usd(totalCur())+'。<button class="tb" type="button" data-hm="startCur">算上已有的钱</button>':'')))+(S.real?' 目标按今天的钱算(通胀 '+S.infl+'%),到时候账户里要有 '+usd(tgtN)+',才买得到现在 '+usd(target)+' 能买的东西。':'');
+      $('goalNote').innerHTML=(init>=target-0.005?'<strong>现在有 '+usd(init)+',已经超过目标 '+n0(targetLoc)+' '+c.u+'。</strong>'+lenTxt(M)+'后还在目标以上的把握'+yq(res.p*100)+ppT(res.p*100,0)+'。可以在下面换一个新目标,或者看看<a class="lk" href="#glide">临近时怎么降风险</a>。':'<strong>'+lenTxt(M)+(gGo()?'内':'')+'到 '+n0(targetLoc)+' '+c.u+',把握'+yq(res.p*100)+''+ppT(res.p*100,0)+'。</strong>')+gByTx()+(n9===null?'照这些假设,投多少都到不了九成把握,可以把年限放长或目标放低。':n9===0?'不再投钱也有九成把握。':l9>curLoc?'想要九成把握,每月要投 '+n0(l9)+' '+c.u+',比现在多 '+n0(l9-curLoc)+' '+c.u+'。':'每月投 '+n0(l9)+' '+c.u+'就有九成把握,'+(n0(l9)===n0(curLoc)?'现在投的正好够。':'你现在投 '+n0(curLoc)+' '+c.u+'。'))+(goalSmp()?'目标还是示例数字,在下面改成你自己的。':'')+'<br>目标约合 '+usd(target)+',按每月 '+n0(curLoc)+' '+c.u+'算。'+(init>0?'已经算上现有的 '+usd(init)+'。':(isSample()?'这是从零开始算的,填好真实持仓后会算上已有的钱。':(totalCur()>0?'这是从零开始算的,没算你已有的 '+usd(totalCur())+'。<button class="tb" type="button" data-hm="startCur">算上已有的钱</button>':'')))+(S.real?' 目标按今天的钱算(通胀 '+S.infl+'%),到时候账户里要有 '+usd(tgtN)+',才买得到现在 '+usd(target)+' 能买的东西。':'');
       var labels=['50%','75%','90%'];
       $('goalBody').innerHTML=res.need.map(function(nd,i){
         if(nd===null)return '<tr><td>'+labels[i]+'</td><td colspan="3" class="empty" style="text-align:left">按这些假设达不到,请降低目标或延长年限。</td></tr>';
@@ -10840,6 +10927,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       }
       if(bAcc)rec.acct=bAcc;
       if(!validTx(rec)){no.bad++;return;}
+      var so=splOld(rec);if(so!==rec){rec=so;no.spl=(no.spl||0)+1;}
       recs.push(rec);
     });
     /* 先对掉一模一样的,再找差一点点的(日期差一天、价格多几位小数) */
@@ -10863,7 +10951,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     }).join(';  ');
     var all=res.rows.concat(brkSimOn?res.sim.map(function(x){return x.r;}):[]).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
     var n=res.no,skip=[[n.other,'不是这五只基金'],[n.dup,'已经记过'],[n.can,n.part?'撤掉或只成交一部分':'没成交'],[n.tax,'扣税或冲正'],[n.fut,'日期在将来'],[n.cur,'不是美元'],[n.bad,'格式不对']].filter(function(x){return x[0]>0;}).map(function(x){return x[1]+' '+x[0]+' 行';});
-    var html='<p class="note" style="margin:0 0 8px"><strong>'+(all.length?'可以导入 '+all.length+' 笔。':'没有要导入的。')+'</strong>'+(skip.length?'跳过:'+skip.join('、')+'。':'')+(n.part?'只成交了一部分的单子,请手工补记。':'')+'</p>';
+    var html='<p class="note" style="margin:0 0 8px"><strong>'+(all.length?'可以导入 '+all.length+' 笔。':'没有要导入的。')+'</strong>'+(skip.length?'跳过:'+skip.join('、')+'。':'')+(n.part?'只成交了一部分的单子,请手工补记。':'')+(n.spl?'其中 '+n.spl+' 笔是拆股前买卖的,股数和价格已经折成拆股后的。':'')+'</p>';
     var ib=impDb(all.map(function(x){return x.r||x;}));if(ib.length)html+='<p class="note" style="margin:0 0 8px;color:var(--bad)"><strong>导入前看一眼:</strong>'+ib.slice(0,4).map(esc).join(';')+(ib.length>4?';另外还有 '+(ib.length-4)+' 处':'')+'。</p>';
     if(res.dm.n&&!res.dm.sure)html+='<p class="note" style="margin:0 0 8px;color:var(--warn)">日期按「'+(res.dm.dmy?'日/月/年':'月/日/年')+'」读的,看一眼对不对。</p>';
     if(res.ns)html+='<p class="note" style="margin:0 0 8px;color:var(--bad)"><strong style="color:inherit">这份里看不出哪笔是买、哪笔是卖,全部当成了买入。</strong>有卖出的话先别导入,改成上面的模板格式。</p>';
@@ -11142,7 +11230,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('cnBody').innerHTML=defs.map(function(d){
       return '<tr><td>'+d[0]+'</td><td class="num"><strong>'+d[1](A)+'</strong></td><td class="num">'+(B?d[1](B):'--')+'</td><td class="num">'+d[1](C)+'</td></tr>';
     }).join('');
-    var tx='你的配比相当于平均拿着 <strong>'+A.eff.toFixed(1)+'</strong> 只基金(五只平均分是 5,全买 VOO 是 1)。穿透以后,前五大公司占 <strong>'+pc(A.t5,1)+'</strong>,全买 VOO 是 '+pc(C.t5,1)+';单家最大的是 '+A.top1.k+'('+pc(A.top1.c,1)+')。';
+    var tx=A.t5<0.05?'你的配比相当于平均拿着 <strong>'+A.eff.toFixed(1)+'</strong> 只基金(五只平均分是 5,全买 VOO 是 1)。里面没有股票基金,不会压在某几家公司上。':'你的配比相当于平均拿着 <strong>'+A.eff.toFixed(1)+'</strong> 只基金(五只平均分是 5,全买 VOO 是 1)。穿透以后,前五大公司占 <strong>'+pc(A.t5,1)+'</strong>,全买 VOO 是 '+pc(C.t5,1)+';单家最大的是 '+A.top1.k+'('+pc(A.top1.c,1)+')。';
     if(!B)tx+='还没填真实持仓,「现在持仓」那一列先空着。';
     else if(Math.abs(B.eff-A.eff)>=0.05||Math.abs(B.t5-A.t5)>=0.05)tx+='现在的持仓是 '+B.eff.toFixed(1)+' 只,前五大占 '+pc(B.t5,1)+'。';
     var dv=A.t5-C.t5;
@@ -11206,7 +11294,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   }
 
   /* ---------- 71 lots ---------- */
-  var lkT='VOO',lkAmt='',lkPx='';
+  var lkT='VOO',lkAmt='',lkPx='',lkU=false;
   function buildLk(){$('lkT').innerHTML=T.map(function(t){return '<option value="'+t+'">'+t+'</option>';}).join('');}
   function lotsBuild(t){
     var lots=[];
@@ -11241,6 +11329,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   }
   document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-fd]'):null,i;if(!b)return;i=b.getAttribute('data-fd');fdO[i]=!fdO[i];foldT(i,b.getAttribute('data-u'));if(!fdO[i])b.scrollIntoView({block:'center'});});
   function updLots(){
+    if(!lkU&&!lotsBuild(lkT).length){var lh=T.filter(function(x){return lotsBuild(x).length;})[0];if(lh){lkT=lh;if($('lkT'))$('lkT').value=lh;}}
     var t=lkT,lots=lotsBuild(t),px=parseNum(lkPx)>0?parseNum(lkPx):(S.px[t]||0),amt=parseNum(lkAmt),q=positions()[t];
     function sgd(x){var q=usd(Math.abs(x));return (q==='$0'?'':x<0?'-':'+')+q;}
     var pxIn=$('lkPx');pxIn.placeholder=S.px[t]>0?String(S.px[t]):'现价';
@@ -11649,10 +11738,24 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       splMsg(t+' 按 1 拆 '+n+' 算好了'+(L.length?':'+L.length+' 笔旧记录的股数乘 '+n+'、价格除以 '+n:'')+'。总市值和盈亏不受影响。<button class="tb" type="button" data-spl="undo" data-t="'+t+'" data-d="'+b.d+'">撤销</button>');
     });
   }
+  /* 一笔买卖是不是拆股前的数:日期在拆股以前,价格又更像没折过的。像就折成现在的股数和价格 */
+  function splOld(r){
+    if(!r||r.side==='div')return r;
+    var f=splF(r.t,r.date),p;if(!(f>1))return r;p=mkPx(r.t,r.date);
+    if(!(p>0)||Math.abs(Math.log(r.px/p))<=Math.abs(Math.log(r.px/p/f)))return r;
+    return Object.assign({},r,{sh:splNum(r.sh*f,1e6),px:splNum(r.px/f,1e6)});
+  }
+  function splOn(){return S.spl.filter(function(x){return x.n>1;}).map(function(x){return [x.t,x.d,x.n];});}
+  /* 留底以后又拆了股(或撤销过拆股):股数要乘的倍数 */
+  function splSince(sp,t,d){var f=1,k=canon;if(!sp)return 1;
+    splOn().forEach(function(x){if(x[0]===t&&(!d||d<x[1])&&!sp.some(function(y){return k(y)===k(x);}))f*=x[2];});
+    sp.forEach(function(x){if(x[0]===t&&(!d||d<x[1])&&!splOn().some(function(y){return k(y)===k(x);}))f/=x[2];});return f;}
   function splUndo(t,d){
-    var x=S.spl.filter(function(y){return y.t===t&&y.d===d;})[0],n,net=0,raw=0;if(!x)return Promise.resolve();n=x.n;
-    S.tx.forEach(function(r){var q=r.side==='sell'?-r.sh:r.sh;if(r.t===t&&r.side!=='div'){net+=q;raw+=q/(x.ids.indexOf(r.id)>=0?n:1);}});
-    return splTx(n>1?S.tx.filter(function(r){return x.ids.indexOf(r.id)>=0;}):[],function(r){return {sh:splNum(r.sh/n,1e6),px:splNum(r.px*n,1e4)};}).then(function(){
+    var x=S.spl.filter(function(y){return y.t===t&&y.d===d;})[0],n,net=0,raw=0,was={};if(!x)return Promise.resolve();n=x.n;
+    /* 确认拆股以后才补记、放回、导入的旧记录也折过,撤销时一起折回去 */
+    S.tx.forEach(function(r){if(r.t!==t||r.side==='div')return;var p=r.date<d?mkPx(t,r.date):0;if(x.ids.indexOf(r.id)>=0||(p>0&&Math.abs(Math.log(r.px/p))<Math.abs(Math.log(r.px/p/n))))was[r.id]=1;});
+    S.tx.forEach(function(r){var q=r.side==='sell'?-r.sh:r.sh;if(r.t===t&&r.side!=='div'){net+=q;raw+=q/(was[r.id]?n:1);}});
+    return splTx(n>1?S.tx.filter(function(r){return was[r.id];}):[],function(r){return {sh:splNum(r.sh/n,1e6),px:splNum(r.px*n,1e4)};}).then(function(){
       S.spl=S.spl.filter(function(y){return y!==x;});
       if(n>1){if(S.sh[t]>0)S.sh[t]=splNum(Math.max(0,S.sh[t]-net)/n+(S.sh[t]<net?S.sh[t]/net:1)*raw,1e4);if(S.px[t]>0)S.px[t]=S.px[t]*n;}
       if(S.pxd&&S.pxd===FD.cur.d){if(!(S.asof>S.pxd))S.asof='';S.pxd='';}splMsg('');
@@ -11664,6 +11767,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     else if(k==='undo')p=splUndo(t,b.getAttribute('data-d'));
     else{var d=FD.bad[0].d;S.spl.push({t:t,d:d,n:1,ids:[]});splMsg('已经照 '+mdTxt(d)+'的价格算。<button class="tb" type="button" data-spl="undo" data-t="'+t+'" data-d="'+d+'">撤销</button>');p=Promise.resolve();}
     SPB=true;b.disabled=true;
+    /* 拆股以前留下的几个「撤销」已经对不上了,收起来;备份页的单子会自己折算 */
+    RS0=null;$('rsUndo').hidden=true;HM.undo=null;HR.undo=null;PX.u=null;OB.sy=null;lastImp=null;updImpUndo();
     p.then(function(){
       fdBuild();var a=S.asof;if(!isSample()&&!(S.pxd>FD.cur.d)){S.pxd=S.asof='';fdApply();if(a>S.asof)S.asof=a;}else fdApply();syncInputs();save();}).catch(function(){splMsg('没存成功,过一会再点一次。');}).then(function(){SPB=false;update();});
   });
@@ -11974,7 +12079,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     if(!S.cal.dca)return '还没记。';
     var t=todayStr(),x=dcaDayOf(t.slice(0,7)),n=dayNum(t)-dayNum(x);
     var k=mkStat(),on=k&&k.on&&etNow().d===x;if(on)return (n?'定投日的美股还开着,':'今天是定投日,美股开着,')+relD(k.at.d,k.at.t)+' '+k.at.t+' 收盘。';
-    return n<0?'定投日是 '+mdTxt(x)+',还有 '+(-n)+' 天。':n===0?'今天是定投日,美股 '+sgT(x,'09:30').t+' 开盘。':'定投日是 '+mdTxt(x)+',过了 '+n+' 天还没记。买了的话补记一下。';
+    var q=sgT(x,'09:30'),en=etNow();
+    return n<0?'定投日是 '+mdTxt(x)+',还有 '+(-n)+' 天。':n===0?(en.d>x||(en.d===x&&en.t>'09:30')?'今天是定投日,美股已经收盘。买了的话记一下。':'今天是定投日,美股 '+(q.d===x?'':relD(q.d,q.t)+' ')+q.t+' 开盘。'):'定投日是 '+mdTxt(x)+',过了 '+n+' 天还没记。买了的话补记一下。';
   }
   function dcaLate(){
     var t=todayStr(),st,r,L=[];if(isSample()||+t.slice(8)>15||!hasTrades())return [];
@@ -12009,7 +12115,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('hmMonA').textContent='完整清单';$('hmMonA').setAttribute('href','#flow');
     $('hmBuyS').className=ok1?'ok':'';
     var nx='',hl=(S.dca.h||[]).slice(-2);if(hl.length===2&&hl[1].m>todayStr().slice(0,7)&&hl[0].c===S.dca.cur&&hl[0].a>0){nx=amt>0?'下个月起改成 '+n0(amt)+' '+c.u+'。':'下个月起暂停定投。';amt=Math.round(hl[0].a);}
-    $('hmBuyS').innerHTML=ck(ok1)+'<span><b>'+(amt>0?'定投 '+n0(amt)+' '+c.u:'这个月的定投')+'</b><span class="sm">'+(m.n?'已经记了 '+m.n+' 笔,'+usd(m.a)+(pt?',比计划的 '+usd(sp.plan)+' 少 '+usd(sh<1000?Math.max(1,Math.round(sp.plan)-Math.round(sp.curRow.a)):sh):'')+'。'+(pt?'还没买完的话,买了再记一次。':''):(o.dca.done?'这一步打过勾了。':(amt>0?dcaWait():'还没设每月金额。')))+nx+'</span></span>';
+    $('hmBuyS').innerHTML=ck(ok1)+'<span><b>'+(amt>0?'定投 '+n0(amt)+' '+c.u:'这个月的定投')+'</b><span class="sm">'+(m.n?'已经记了 '+m.n+' 笔,'+usd(m.a)+(pt?',比计划的 '+usd(sp.plan)+' 少 '+usd(sh<1000?Math.max(1,Math.round(sp.plan)-Math.round(sp.curRow.a)):sh):'')+'。'+(pt?'还没买完的话,买了再记一次。':''):(!(amt>0)?'没有设每月定投,不用做。':o.dca.done?'这一步打过勾了。':dcaWait()))+nx+'</span></span>';
     $('hrEnd').hidden=!pt;
     var fr=!ok1&&!pt&&S.cal.dca&&amt>0&&dayNum(dcaDayOf(todayStr().slice(0,7)))-dayNum(todayStr())>2,st1=ok1?'ok':pt?'part':fr?'far':'due';if(fr)$('hmBuyS').querySelector('.sm').insertAdjacentText('beforeend','点开看每只买多少。');
     if(MONB!==st1){MONB=st1;b.open=st1==='due'&&!HR.open;}
@@ -12619,7 +12725,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     if(t.slice(0,4)!==o.slice(0,4)){ouYrs();if($('mgY').value===String(+o.slice(0,4)+5))$('mgY').value=String(+t.slice(0,4)+5);}
     $('eyebrow').textContent='美股持仓分析 · 今天 '+t;update();
   }
-  function txDef0(){var t=todayStr(),l='';try{l=usLast();}catch(e){}if(!l||l>=t)return t;return !mkDay(t)||sgNow().t<'12:00'?l:t;}
+  function txDef0(){var t=todayStr(),l='';try{l=usLast();}catch(e){}if(!l||l>=t)return t;var e=etNow();return !mkDay(t)||(tzSg()?sgNow().t<'12:00':e.d<t||(e.d===t&&e.t<'09:30'))?l:t;}
   function hrDh(){
     var e=$('hrDh'),d=HR.v&&HR.v.date||'',l=usLast(),x='';if(!e)return;
     if(!HR.fix&&DATE_RE.test(d)&&l){
@@ -12993,7 +13099,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   function updOb(){
     var e=$('obBox'),g,f,h,c,k=$('obDf');if(!e)return;g=obGap();
     k.hidden=!g.df.length&&!OB.sy;
-    k.innerHTML=g.df.length?'<strong>首页持仓和交易记录对不上:'+obDfT(g.df)+'。</strong>刚记的买卖还没算进首页的话,点一下就好。首页才是对的,就把漏掉的那笔记进来。<button class="tb" type="button" data-ob="sync">用记录更新首页持仓</button>':OB.sy?'首页持仓已经按交易记录更新。<button class="tb" type="button" data-ob="unsync">撤销</button>':'';f=obFirst();c=CUR[S.dca.cur]||CUR.CNY;
+    k.innerHTML=g.df.length?'<strong>首页持仓和交易记录对不上:'+obDfT(g.df)+'。</strong>刚记的买卖还没算进首页的话,点一下就好。首页才是对的,就把漏掉的那笔记进来。<button class="tb" type="button" data-ob="sync">用记录更新首页持仓</button>':OB.sy?(OB.sy.hl||'首页持仓已经按交易记录更新。')+'<button class="tb" type="button" data-ob="unsync">撤销</button>':'';f=obFirst();c=CUR[S.dca.cur]||CUR.CNY;
     if(OB.busy)return;
     var ou=OB.undo&&(OB.undo.busy||OB.undo.err);
     if(!g.more.length||ou){
@@ -13137,9 +13243,15 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     function nth(m,n){var w=wdOf(y+'-'+p2(m)+'-01');return y+'-'+p2(m)+'-'+p2(1+(7-w)%7+7*(n-1));}
     return d>=nth(3,2)&&d<nth(11,1);
   }
-  function sgT(d,t){var h=+t.slice(0,2)+(usDst(d)?12:13);return {d:h>=24?addD(d,1):d,t:p2(h%24)+t.slice(2)};}
+  /* 722 美东时间换成这台设备的时间。在新加坡、中国就是原来的 +12/+13 小时 */
+  function tzMin(ms){return -new Date(ms===undefined?Date.now():ms).getTimezoneOffset();}
+  function tzSg(){return tzMin()===480;}
+  function tzT(){return tzSg()?'新加坡时间':'你手机的时间';}
+  function tzU(){var m=tzMin(),a=Math.abs(m);return 'UTC'+(m<0?'-':'+')+Math.floor(a/60)+(a%60?':'+p2(a%60):'');}
+  function tzId(){var z='';if(!tzSg())try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return z||'Asia/Singapore';}
+  function sgT(d,t){var u=dayNum(d)*864e5+((+t.slice(0,2)+(usDst(d)?4:5))*60+ +t.slice(3,5))*6e4,n=new Date(u+tzMin(u)*6e4);return {d:dstr(n),t:p2(n.getUTCHours())+':'+p2(n.getUTCMinutes())};}
   function atOff(h){var n=new Date(Date.now()+h*36e5);return {d:dstr(n),t:p2(n.getUTCHours())+':'+p2(n.getUTCMinutes())};}
-  function sgNow(){return atOff(8);}
+  function sgNow(){return atOff(tzMin()/60);}
   function etNow(){return atOff(usDst(atOff(-5).d)?-4:-5);}
   function mkDay(d){var w=wdOf(d);return w===0||w===6||MK.hol[d]?0:(MK.half[d]?1:2);}
   function mkStat(){
@@ -13167,10 +13279,10 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     function cash(t){var a=dvLast(t),s=shOf(t);return a&&s>0?s*a[3]*dvNet(t):0;}
     function est(v){return v>0?'照上一次的金额和你的股数算,税后约 '+usd2(v)+'。':'';}
     Object.keys(MK.hol).forEach(function(k){add({k:'hol',d:k,n:'美股休市',tag:MK.hol[k],s:'这天下的单会等到下一个交易日。'});});
-    Object.keys(MK.half).forEach(function(k){var e=sgT(k,'13:00');add({k:'hol',d:k,n:'美股只开半天',tag:MK.half[k],s:'新加坡时间'+(e.d>k?'第二天凌晨 ':' ')+e.t+' 就收盘,下单要赶早。'});});
+    Object.keys(MK.half).forEach(function(k){var e=sgT(k,'13:00');add({k:'hol',d:k,n:'美股只开半天',tag:MK.half[k],s:tzT()+(e.d>k?'第二天凌晨 ':' ')+e.t+' 就收盘,下单要赶早。'});});
     MK.fed.forEach(function(f){x=sgT(f[0],'14:00');add({k:'fed',d:x.d,t:x.t,n:'美联储公布利率',s:mdTxt(MK.rated)+'定的是 '+MK.rate+(MK.fed.some(function(z){return z[0]>MK.rated&&z[0]<todayStr();})?',之后开过会,改没改这里不知道':'')+'。利率变了,SGOV 的利息会跟着变。'+(f[1]?'这次还会公布官员对以后利率的预测。':'')});});
-    MK.cpi.forEach(function(f){x=sgT(f[0],'08:30');add({k:'eco',d:x.d,t:x.t,n:'美国 '+f[1]+' 月通胀',s:'当晚涨跌可能比平时大。'});});
-    MK.job.forEach(function(f){x=sgT(f[0],'08:30');add({k:'eco',lo:1,d:x.d,t:x.t,n:'美国 '+f[1]+' 月就业',s:'当晚涨跌可能比平时大。'});});
+    MK.cpi.forEach(function(f){x=sgT(f[0],'08:30');add({k:'eco',d:x.d,t:x.t,n:'美国 '+f[1]+' 月通胀',s:(tzSg()?'当晚':'当天')+'涨跌可能比平时大。'});});
+    MK.job.forEach(function(f){x=sgT(f[0],'08:30');add({k:'eco',lo:1,d:x.d,t:x.t,n:'美国 '+f[1]+' 月就业',s:(tzSg()?'当晚':'当天')+'涨跌可能比平时大。'});});
     add({k:'eco',lo:1,d:'2027-01-14',n:'台积电公布四季报',s:'SMH 里占比最大的公司之一,也常带动别的半导体股。'});
     add({k:'eco',lo:1,d:'2027-02-23',d2:'2027-03-03',est:'约 2 月底',n:'英伟达公布四季报',s:'三只股票基金里都有它。公司还没公布日期,这是按往年推的。'});
     add({k:'div',lo:1,d:'2026-12-30',n:'SGOV 预留的年底补发日',s:'官网留了这一天,需要时才发。2025 年底没有补发。'});
@@ -13193,7 +13305,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var a=d.replace(/-/g,''),z;
     if(t){var m=+t.slice(0,2)*60+ +t.slice(3,5)+30,e=m>=1440?addD(d,1):d;z=a+'T'+t.replace(':','')+'00/'+e.replace(/-/g,'')+'T'+p2(Math.floor(m%1440/60))+p2(m%60)+'00';}
     else z=a+'/'+addD(d,1).replace(/-/g,'');
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z+(t?'&ctz='+encodeURIComponent(ctz||'Asia/Singapore'):'')+(rule?'&recur='+encodeURIComponent('RRULE:'+rule):'')+'&details='+encodeURIComponent(desc);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z+(t?'&ctz='+encodeURIComponent(ctz||tzId()):'')+(rule?'&recur='+encodeURIComponent('RRULE:'+rule):'')+'&details='+encodeURIComponent(desc);
   }
   var EVF='all',EVFULL=false,EVA=false,sgn1Eco={};
   /* 346 日期表录到哪天为止:看的范围超过了,就说一声,免得以为后面没有事 */
@@ -13202,6 +13314,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     return to>addD(c,35)?'通胀和就业数据的日期只录到 '+c.slice(0,7)+',美联储会议录到 '+f.slice(0,7)+',基金分红录到 '+MK.sg[MK.sg.length-1][0].slice(0,7)+'。后面不是没有,是还没补上。'+(to>MK.known?'休市日从 '+(+MK.known.slice(0,4)+1)+' 年起按交易所的固定规则推算。':''):'';
   }
   function updDates(){
+    if(!tzSg()){var y0=todayStr().slice(0,4),q=function(d){return sgT(d,'09:30').t+' 到 '+sgT(d,'16:00').t;},wi=q(y0+'-01-15'),su=q(y0+'-07-15');
+      $('evTz').textContent='都换成了你手机现在的时间('+tzU()+')。';$('evOp').textContent='平时的开盘时间,按你手机现在的时区:'+(wi===su?wi:'冬天 '+wi+',夏天 '+su)+'。';}
     var t=sgNow().d,to=EVFULL?addD(t,366):addD(t,92),A=evList(t,to),L=EVF==='all'?A:A.filter(function(e){return EVF==='me'?(e.k==='div'||e.k==='dca'):e.k===EVF;}),h='',mo='',nx=A.filter(function(e){return !e.lo&&!e.est;})[0],mr=PH.matches&&!EVA&&L.length>10?L.length-8:0;
     if(mr)L=L.slice(0,8);
     $('evNote').innerHTML=mkTxt()+(nx?' 接下来最近的一件:<strong>'+evWhen(nx)+','+nx.n+(nx.tag?'('+nx.tag+')':'')+'</strong>。':'')+(evGap(to)?'<br>'+evGap(to):'');
@@ -13260,7 +13374,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       (R.length<2?'':(up.a>0?up.t+' 帮得最多,多 '+M(up.a):nAll(R.length)+'没涨')+(dw.a<0?(up.a>0?';':',')+dw.t+' 拖得最多,少 '+M(dw.a):'')+'。');
     if(!smp&&!ow&&S.dca.cur!=='USD'&&p.fx[S.dca.cur]>0&&q.fx[S.dca.cur]>0){
       var f0=p.fx[S.dca.cur],f1=q.fx[S.dca.cur],v1=tot0+t0,fe=v1*(f1-f0);
-      tx+='换成'+(S.dca.cur==='SGD'?'新元':'人民币')+(v1*f1-tot0*f0<0?'少 ':'多 ')+n0(Math.abs(v1*f1-tot0*f0))+' '+c.u+(Math.abs(fe)<0.5?'':',其中汇率'+(fe<0?'少 ':'多 ')+n0(Math.abs(fe))+' '+c.u)+'。';
+      tx+='换成'+(S.dca.cur==='SGD'?'新元':'人民币')+(Math.abs(v1*f1-tot0*f0)<0.5?'几乎没变':(v1*f1-tot0*f0<0?'少 ':'多 ')+n0(Math.abs(v1*f1-tot0*f0))+' '+c.u)+(Math.abs(fe)<0.5?'':',其中汇率'+(fe<0?'少 ':'多 ')+n0(Math.abs(fe))+' '+c.u)+'。';
     }
     if(ow)tx+='按你填的价格算,这期间的分红没算在内。';
     else DV.forEach(function(x){if(x[1]>p.d&&x[1]<=q.d){dv+=shOf(x[0])*x[3];if(dn.indexOf(x[0])<0&&(smp||shOf(x[0])>0))dn.push(x[0]);}});
@@ -13317,7 +13431,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   }
   function aqCtx(){
     var smp=isSample(),w=weights().w,tot=totalCur(),c=CUR[S.dca.cur]||CUR.CNY,fx=S.dca.fx>0?S.dca.fx:1,t=sgNow(),rs=ruleStatus(w),L=[];
-    L.push('现在是新加坡时间 '+t.d+' '+t.t+'。'+plain(mkTxt()));
+    L.push('现在是'+tzT()+' '+t.d+' '+t.t+'。'+plain(mkTxt()));
     L.push(smp?'持仓:还没填真实数字,页面里的美元金额都是示例。只能谈目标配比和百分比。':'持仓总市值 '+usd(tot)+',约 '+n0(tot*fx)+' '+c.u+',价格是 '+(S.pxd||S.asof)+' 的。');
     T.forEach(function(k){var p=FD.prev;L.push(k+'('+INFO[k].name+'):目标 '+pc(w[k]*100)+(smp?'':',现在 '+pc(tot>0?S.cur[k]/tot*100:0)+',市值 '+usd(S.cur[k])+',约 '+fmtSh(Math.round(shOf(k)*100)/100)+' 股')+';收盘价 '+REF.px[k]+(p?',比 '+p.d+' '+sg((REF.px[k]/p.px[k]-1)*100,1):'')+(REF.ytd?','+(REF.d.slice(0,4)<todayStr().slice(0,4)?REF.d.slice(0,4)+' 年':'今年以来')+(REF.ytdB?'只算价格 ':'含分红 ')+sg(REF.ytd[k],1):'')+',股息率 '+REF.yld[k]+'%,年费率 '+INFO[k].fee+'%');});
     L.push('最近一周:'+$('wkNote').textContent);
@@ -13377,7 +13491,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var R=scCalc(w),mx=Math.max(R[0].s,1),tot=totalCur(),real=!isSample()&&tot>0,cw={},C={};
     if(real){T.forEach(function(t){cw[t]=S.cur[t]/tot;});scCalc(cw).forEach(function(x){C[x.n]=x.s;});}
     var it=R.filter(function(x){return x.n==='信息技术';})[0],st=w.VOO+w.QQQ+w.SMH,top=R.filter(function(x){return x.v>0&&x.n!=='信息技术';})[0],low=R.filter(function(x){return x.v>0;}).sort(function(a,b){return (a.s-a.v)-(b.s-b.v);})[0];
-    $('scNote').innerHTML='按目标配比,<strong>信息技术占整个组合 '+pc(it.s,1)+'</strong>,全买 VOO 是 '+pc(it.v,1)+'。'+(st>0&&st<0.9995?'只看股票那部分,它占 '+pc(it.s/st,1)+'。':'')+(w.SMH>0?'SMH 全是半导体公司,单这一只就贡献了 '+pc(it.p[2],1)+'。':'')+(low&&low.s<low.v-0.5?'比全买 VOO 少得最多的是'+low.n+'('+pc(low.s,1)+',VOO 是 '+pc(low.v,1)+')。':'');
+    $('scNote').innerHTML=!(st>0)?'<strong>你的目标里没有股票基金,没有行业可分。</strong>'+(w.IBIT>0&&w.SGOV>0?'只有比特币和短期国债。':w.IBIT>0?'只有比特币。':'只有短期国债。'):'按目标配比,<strong>信息技术占整个组合 '+pc(it.s,1)+'</strong>,全买 VOO 是 '+pc(it.v,1)+'。'+(st>0&&st<0.9995?'只看股票那部分,它占 '+pc(it.s/st,1)+'。':'')+(w.SMH>0?'SMH 全是半导体公司,单这一只就贡献了 '+pc(it.p[2],1)+'。':'')+(low&&low.s<low.v-0.5?'比全买 VOO 少得最多的是'+low.n+'('+pc(low.s,1)+',VOO 是 '+pc(low.v,1)+')。':'');
     $('scBars').innerHTML=R.map(function(r){return '<div class="ovB"><span>'+r.n+'</span><span class="t">'+['c-voo','c-qqq','c-smh','c-ibit','c-sgov'].map(function(k,i){return r.p[i]>0?'<i class="'+k+'" style="width:'+(r.p[i]/mx*100).toFixed(1)+'%"></i>':'';}).join('')+'</span><b>'+pc(r.s,1)+'</b></div>';}).join('');
     $('scHead').innerHTML='<tr><th>行业</th><th class="num">目标配比</th>'+(real?'<th class="num">现在持仓</th>':'')+'<th class="num">全买 VOO</th></tr>';
     $('scBody').innerHTML=R.map(function(r){return '<tr><td>'+r.n+'</td><td class="num"><strong>'+pc(r.s,1)+'</strong></td>'+(real?'<td class="num">'+pc(C[r.n]||0,1)+'</td>':'')+'<td class="num">'+(r.v>0?pc(r.v,1):'--')+'</td></tr>';}).join('');
@@ -13594,7 +13708,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   function bakText(){
     var tx=sortedTx().map(function(r){return JSON.stringify(txClean(r));});
     var nav=S.nav.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(r){return JSON.stringify({date:r.date,value:r.value});});
-    return '{\n"app":"portfolio-lens",\n"format":1,\n"ver":185,\n"exported":"'+todayStr()+'",\n"cnt":['+S.tx.length+','+S.nav.length+'],\n"settings":'+JSON.stringify(settingsObj())+',\n"tx":[\n'+tx.join(',\n')+'\n],\n"nav":[\n'+nav.join(',\n')+'\n]\n}';
+    return '{\n"app":"portfolio-lens",\n"format":1,\n"ver":188,\n"exported":"'+todayStr()+'",\n"cnt":['+S.tx.length+','+S.nav.length+'],\n"settings":'+JSON.stringify(settingsObj())+',\n"tx":[\n'+tx.join(',\n')+'\n],\n"nav":[\n'+nav.join(',\n')+'\n]\n}';
   }
   function updBackup(){
     var t=bakText(),ta=$('bakOut');
@@ -13655,7 +13769,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   function bakPlan(res){
     var cnt={},have={},addT=[];
     S.tx.forEach(function(x){var k=txKey(x);cnt[k]=(cnt[k]||0)+1;});
-    res.tx.forEach(function(r){var k=txKey(r);if(cnt[k]>0)cnt[k]--;else addT.push(r);});
+    res.tx.forEach(function(r){r=splOld(r);var k=txKey(r);if(cnt[k]>0)cnt[k]--;else addT.push(r);});
     S.nav.forEach(function(n){have[n.date]=1;});
     return {addT:addT,addN:res.nav.filter(function(n){return !have[n.date];})};
   }
@@ -13792,7 +13906,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     cucDraw();
     $('dcaNote').innerHTML=(total>0?'<strong>每月 '+n0(total)+' '+c.u+':'+T.filter(function(t){return loc[t]>0;}).map(function(t){return t+' '+n0(loc[t]);}).join('、')+'。</strong><br>'+(d.cur==='USD'?'':'约合 '+usd2(usdAmt)+'(汇率 '+fx+'),')+'一年共投 '+n0(total*12)+' '+c.u+'。':'<strong>'+((S.dca.h||[]).some(function(r){return r.a>0;})?'每月定投现在是 0,等于暂停。想接着投,在下面填一个数。':'还没设每月金额,在下面填一个数。')+'</strong><br>')+
       (!(total>0)?'':usedGap?(zero.length?zero.join('、')+' 已高于目标,这个月不加仓。':T.filter(function(t){return w[t]>0;}).length<2?'目标里只有这一只。':'加上这笔钱以后,每只离目标都还差一些,差得多的多买。'):'按目标比例分配,和当前市值无关。')+
-      (total>0&&bt?'这个月已经买好了,上面是按现在的持仓再投一次的分法。':'')+(qn?'这个月定投时,顺便看一眼配比、核对假设,每季度一次。':firstQ?'下次看配比、核对假设是 '+firstQ+' 定投那天。':'');
+      (total>0&&bt?'这个月已经买好了,上面是按现在的持仓再投一次的分法。':'')+(!(total>0)?'':qn?'这个月定投时,顺便看一眼配比、核对假设,每季度一次。':firstQ?'下次看配比、核对假设是 '+firstQ+' 定投那天。':'');
   }
 
   /* ---------- ledger ---------- */
@@ -13863,6 +13977,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       function k(a,g){a.forEach(function(r){if(r&&r.side!=='div'&&r.sh>0)D[r.t]=(D[r.t]||0)+(r.side==='buy'?1:-1)*g*r.sh;});}
       k(add,1);k(del,-1);
       T.forEach(function(t){if(B[t]&&Math.abs(D[t]||0)>1e-9)o.push({t:t,a:B[t].h,b:Math.max(0,Math.round((B[t].s+D[t])*10000)/10000)});});
+      o.ms=T.filter(function(t){return !B[t]&&Math.abs(D[t]||0)>1e-9;}).map(function(t){return {t:t,d:D[t]};});
       return o;
     }
     L=mk(add,del);L.re=mk;return L;
@@ -13895,6 +14010,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   function unDel(ids){return ids.map(function(id){return function(){return txRef.doc(id).delete();};});}
   function unBt(u,at){return '<button class="tb" type="button" '+at+(u.busy?' disabled':'')+'>'+(u.busy?'正在撤销……':u.err?'接着撤':'撤销')+'</button>'+(u.mv?'<span class="sm" style="color:var(--bad)">这几笔里有的刚在别的设备上改过或删掉了,还没撤。确定要撤就再点一次。</span>':u.err?'<span class="sm" style="color:var(--bad)">网络断了,还没撤完,连上后再点。</span>':'');}
   function fwDo(L){
+    if(L&&L.ms)L.ms.forEach(function(x){hlAdd(x.t,x.d);});
     if(!L||!L.length)return '';
     L.forEach(function(x){S.sh[x.t]=x.b;S.cur[x.t]=Math.round(x.b*pxNow(x.t)*100)/100;});
     if(!S.pxd)S.pxd=S.asof;S.asof=S.shd=todayStr();OB.sy=null;HR.undo=null;HM.undo=null;syncInputs();save();update();
@@ -13968,7 +14084,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     try{if(a.length)localStorage.setItem(BINK,s);else localStorage.removeItem(BINK);}catch(e){return false;}
     binDraw();return true;
   }
-  function binAdd(k,l,v,w){var x={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:todayStr(),h:sgNowT(),k:k,l:String(l).slice(0,90),v:v,w:w||'已删除'};var c=canon(v);return binPut(binGet().filter(function(y){return y.k!==k||canon(y.v)!==c;}).concat([x]))?x:null;}
+  function binAdd(k,l,v,w){var x={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:todayStr(),h:sgNowT(),k:k,l:String(l).slice(0,90),v:v,w:w||'已删除',sp:splOn()};var c=canon(v);return binPut(binGet().filter(function(y){return y.k!==k||canon(y.v)!==c;}).concat([x]))?x:null;}
   function sgNowT(){var n=new Date();return p2(n.getHours())+':'+p2(n.getMinutes());}
   var BINK1={dca:'每月定投',goalAmt:'目标金额',goalYears:'目标年限',w:'目标权重',mu:'预期年化收益',vol:'年化波动',cur:'持仓市值',px:'现价',cash:'闲钱',calDom:'定投日',rtLoss:'最多能忍跌多少',ruleBand:'偏多少才动',ruleEvery:'多久再平衡一次',cap:'仓位上限',efSpend:'每月开销',efMonths:'应急金月数',efFund:'已有应急金',wdAmt:'每年取多少',infl:'通胀',costTrade:'每笔手续费',costSpread:'换汇点差',taxRate:'股息税率'},binF=null;
   function binKey(e){var k=e.getAttribute&&e.getAttribute('data-k'),f=e.getAttribute&&e.getAttribute('data-f');return BINK1[k]&&!(k==='dca'&&f!=='amt'&&f!=='fx')?{k:k+'|'+(e.getAttribute('data-t')||f||''),n:(f==='fx'?'现在的汇率':BINK1[k])+(e.getAttribute('data-t')?' '+e.getAttribute('data-t'):'')}:null;}
@@ -13983,7 +14099,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       /* 十分钟里反复改同一格,只留最早那个数 */
       p=L[L.length-1];
       if(p&&p.e===f.k.k&&Date.now()-p.at<6e5){L.pop();f.v=p.o;Object.keys(p.v.b).forEach(function(k){vb[k]=p.v.b[k];if(va[k]===undefined&&a[k]!==undefined)va[k]=JSON.parse(JSON.stringify(a[k]));});if(f.v===v){binPut(L);return;}}
-      L.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:todayStr(),h:sgNowT(),at:Date.now(),e:f.k.k,o:f.v,k:'set',l:f.k.n+' '+f.v+' → '+v,v:{b:vb,a:va},w:'已改'});binPut(L);
+      L.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:todayStr(),h:sgNowT(),at:Date.now(),e:f.k.k,o:f.v,k:'set',l:f.k.n+' '+f.v+' → '+v,v:{b:vb,a:va},w:'已改',sp:splOn()});binPut(L);
     },0);
   });
   function binDrop(x){if(x)binPut(binGet().filter(function(y){return y.id!==x.id;}));}
@@ -13997,10 +14113,23 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var a=binGet().reverse(),e=$('binB');if(!e)return;e.hidden=!a.length;
     $('binL').innerHTML=a.map(function(x){return '<li><div>'+esc(x.l)+'<div class="sm">'+mdTxt(x.d).trim()+' '+esc(x.h||'')+' '+esc(x.w)+'</div></div><button class="btn" type="button" data-bin="'+esc(x.id)+'" aria-label="'+(x.e?'改回去':'放回去')+':'+esc(x.l)+'">'+(x.e?'改回去':'放回去')+'</button></li>';}).join('');
   }
+  function binEq(a,b){
+    var x=Object.assign({},a),y=Object.assign({},b);
+    if(a.sh>0&&b.sh>0&&a.px>0&&b.px>0&&Math.abs(a.sh/b.sh-1)<1e-4&&Math.abs(a.px/b.px-1)<1e-4){y.sh=x.sh;y.px=x.px;}
+    return canon(x)===canon(y);
+  }
   function binBack(id){
     var x=binGet().filter(function(y){return y.id===id;})[0],v,go;if(!x||binBusy)return;v=x.v;
     function ok(t){binBusy=false;binDrop(x);binSay((x.e?'已改回:'+x.l.replace(/^(.*) (\S*) → \S*$/,'$1 $2'):'已放回:'+x.l)+'。'+(t||''));}
     function no(t){binBusy=false;binSay(t);}
+    /* 留底以后拆过股:先把留着的股数和价格折好 */
+    v=JSON.parse(JSON.stringify(v));
+    if(x.sp&&!(x.k==='set'&&v.b.spl))T.forEach(function(t){
+      function one(r){if(!r||r.t!==t||r.side==='div')return;var f=splSince(x.sp,t,r.date);if(f!==1){r.sh=splNum(r.sh*f,1e6);r.px=splNum(r.px/f,1e6);}}
+      if(x.k==='tx'||x.k==='txe'){one(v.r);one(v.n);return;}
+      if(x.k!=='set')return;var f=splSince(x.sp,t);if(f===1)return;
+      [v.a,v.b].forEach(function(o){if(o.sh&&o.sh[t]>0)o.sh[t]=splNum(o.sh[t]*f,1e4);if(o.px&&o.px[t]>0)o.px[t]=o.px[t]/f;});v.p='';
+    });
     if(x.k==='set'){
       var cur=JSON.parse(JSON.stringify(settingsObj())),b={},c={};Object.keys(v.b).forEach(function(k){if(cur[k]!==undefined)c[k]=cur[k];});
       b=svMerge(v.a,c,v.b);Object.keys(b).forEach(function(k){cur[k]=b[k];});
@@ -14025,8 +14154,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
         fw=fwPre([v.r],[]);
       }else{
         if(!q)return no('这一笔后来删掉了,没有动。');
-        if(canon(hrRec(q))===canon(v.r))return ok('已经是原来的样子。');
-        if(canon(hrRec(q))!==canon(v.n))return no('这一笔后来又改过,没有动。现在是 '+txSay(q)+'。');
+        if(binEq(hrRec(q),v.r))return ok('已经是原来的样子。');
+        if(!binEq(hrRec(q),v.n))return no('这一笔后来又改过,没有动。现在是 '+txSay(q)+'。');
         fw=fwPre([v.r],[q]);
       }
       var rec=JSON.parse(JSON.stringify(v.r));
@@ -14204,7 +14333,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var fxv=nv($('txFx').value),fxa=!(fxv>0)&&!editId?fxAt(date):0;if(fxv>0||fxa>0)rec.fx=fxv>0?fxv:fxa;
     var ac=normAcct($('txAcct').value);if(ac)rec.acct=ac;
     if(editId&&(txById(editId)||{}).ob&&side==='buy')rec.ob=true;
-    var eid=editId,sig=JSON.stringify([eid,rec]),db=txArm===sig?[]:txDoubt(rec,eid);
+    var so=splOld(rec),sp=so!==rec;rec=so;
+    var eid=editId,sig=JSON.stringify([eid,rec]),db=txArm===sig?[]:txDoubt(rec,eid);if(sp&&txArm!==sig)db.unshift(t+' 后来拆过股,这笔会折成 '+fmtSh(rec.sh)+' 股、每股 '+usd2(rec.px)+' 来记');
     if(db.length){txArm=sig;$('txSubmit').textContent=eid?'没写错,保存':'没写错,记下来';txMsg('先看一眼:'+db.join(';')+'。没写错就再点一次。',true);return;}
     if(!chk&&txRef){
       txBusy=true;
@@ -14385,6 +14515,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       var acc=normAcct(f[7]);if(acc)r.acct=acc;
       if(!day||day<'1993-01-01'||!validTx(r)){skip++;return;}
       if(r.date>td){fut++;return;}
+      r=splOld(r);
       for(var i=0;i<left.length;i++){var o=left[i];if(o.date===r.date&&o.t===r.t&&o.side===r.side&&(o.sh===r.sh||Math.abs(o.sh-r.sh)<6e-5)&&o.px===r.px&&o.amt===r.amt&&acctOf(o)===acctOf(r)){left.splice(i,1);dup++;return;}}
       ok.push(r);
     });
@@ -14438,7 +14569,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
         var a=txDocs(snap);txSeq++;
         if(gst)return;
         if(tb){tbSnap('tx',a,snap.metadata);return;}
-        var go=function(){if(tb)return;if(canon(a)===canon(S.tx))return;S.tx=a;try{localStorage.setItem(TXSTORE,JSON.stringify(a));}catch(e){}updSoon();};
+        var go=function(){if(tb)return;if(canon(a)===canon(S.tx))return;hlTx(a);hlSoon();try{localStorage.setItem(TXSTORE,JSON.stringify(a));}catch(e){}updSoon();};
         sWait=sWait.filter(function(f){return !f.tx;});go.tx=1;
         if(a.length)go();else whenSeen(go);
       }),function(){setSync('交易记录读取失败。',true);});
@@ -14633,6 +14764,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     else if(fxAt(date)>0){rec.fx=fxAt(date);r.af=true;}
     if(acct)rec.acct=acct;
     if(!validTx(rec)){r.err='这一笔的格式不对,检查数字。';return r;}
+    var so=splOld(rec);if(so!==rec){rec=so;px=rec.px;sh=rec.sh;r.warn.push(t+' 后来拆过股,这笔折成 '+fmtSh(rec.sh)+' 股、每股 '+usd2(rec.px)+' 来记。');}
     var key=acct+'|'+t;
     if(held[key]===undefined)held[key]=positions(acct)[t].sh;
     if(side==='sell'){
@@ -14819,7 +14951,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
       var after=tot*(1+wst.r/100);
       tx.push('如果 '+d.M+' 个月没有收入,要从组合里'+(ow?'别的基金':'')+'取 '+n0(short)+' '+u+',占'+(ow||'')+'现在市值的 '+pc(short/tot*100,1)+(after>0?';要是正好碰上「'+esc(wst.n)+'」('+sg(wst.r,1)+'),取的是跌完以后的钱,占剩下市值的 '+pc(short/after*100,1)+(short>after+0.5?',<strong>全卖掉也不够</strong>':'')+'。':'。'));
     }else if(short>0)tx.push('「再平衡」里还没有市值,算不出要从组合里取多少。');
-    else tx.push('应急金够撑 '+d.M+' 个月,不用动组合。');
+    else tx.push(d.M+' 个月没有收入,光用应急金就够,不用动组合。');
     $('efNote').innerHTML=tx.join(' ');
     $('efBody').innerHTML=[3,6,9,12].map(function(n){
       var need=d.spend*n,sh=Math.max(0,need-d.have),after=tot*(1+wst.r/100);
@@ -15599,7 +15731,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     {g:"起步和日常",items:[["setup","设置向导","哪些数字还是示例,逐项换成你自己的。"],
       ["flow","每月流程","每月五分钟的清单,能自动识别的步骤自己打勾。"],
       ["yplan","年度计划清单","每年按页面数据生成当年的计划,可以逐项打勾并保存,也能复制存档。"],
-      ["dates","美股日历","美股哪天休市、美联储和通胀数据哪天公布、基金哪天分红,都是新加坡时间,能加到手机日历。"],
+      ["dates","美股日历","美股哪天休市、美联储和通胀数据哪天公布、基金哪天分红,都换成你手机的时间,能加到手机日历。"],
       ["reminders","日历提醒","生成定投、核对数据的日历文件,导入手机日历。"],
       ["monthly","月报","把关键数字、假设里最要紧的一项和待办整理成一段文字,每月复制一次。"],
       ["onepage","一页纸总览","配置、纪律、风险、目标(含提取规划和存档的假设方案)浓缩成一页,可以复制成文字,或用浏览器打印存成 PDF。"]]},
@@ -15768,6 +15900,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     ['怎么分 分钱 怎么配 分配',[['dca','每月的钱每只分多少'],['alloc','目标比例']]],
     ['圣诞 感恩节 元旦 春节 国庆 节日 开市 开门 夏令时',[['dates','开盘时间、休市和公布数据的日子']]],
     ['富途 老虎 盈透 ibkr 嘉信 长桥 syfe 雪盈 moomoo tiger',[['ledger','导入券商对账单,或者一句话记一笔'],['home','点「买好了,一次记完」']]],
+    ['出国 国外 时区 时差 旅行 当地时间',[['dates','开盘收盘按手机现在的时区显示'],['reminders','提醒按手机的时区响']]],
     ['撤销 反悔 点错 误删 后悔药 找回 删错 回收站 最近删掉',[['backup','「最近删掉和改过的」里能放回去'],['ledger','刚记的、刚导入的可以撤销']]],
     ['app 安卓 更新记录 新版本 版本 改了什么 新功能',[['roadmap','每一版改了什么']]],
     ['重新开始 清空 重来 重置 恢复默认 从头',[['backup','最下面的「从头来过」']]],
@@ -16121,7 +16254,8 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('bnBody').innerHTML=row('你的组合<br><span class="sm">'+d.dEnd+'</span>',d.actual,true)+(d.D>=0.5?row('加上收到的股息 '+usd(d.D),d.actual+d.D,true):'')+row('同样的钱全投 VOO,只算价格',d.hyp,false)+row('同样的钱全投 VOO,含股息估算',d.hypY,false)+
       '<tr><td colspan="3" class="sm">累计净投入 '+usd(d.F)+'('+d.n+' 笔买卖);VOO 按 '+d.pe+' 的价格算,每股 '+usd2(d.pend)+'。</td></tr>';
     var df=d.actual-d.hyp,dY=d.actual+d.D-d.hypY,tx=[],ib=invBase(d.F,d.dEnd);
-    tx.push('<strong>到 '+mdTxt(d.dEnd)+',你的组合比「同样的钱全投 VOO」'+(Math.abs(df)<0.005?'一样。':(df>=0?'多 ':'少 ')+usd(Math.abs(df))+'。')+'</strong>这是只算价格。两边都算股息,'+(dY>=0?'多':'少')+' <strong>'+usd(Math.abs(dY))+'</strong>'+(ib>0?(Math.abs(dY/ib)<0.0005?',不到'+(ib>d.F?'累计买入':'累计投入')+'的 0.1%':',相当于'+(ib>d.F?'累计买入':'累计投入')+'的 '+pc(Math.abs(dY/ib)*100,1)):'')+'。');
+    tx.push('<strong>到 '+mdTxt(d.dEnd)+',你的组合'+(Math.abs(df)<0.5?'和「同样的钱全投 VOO」一样。':'比「同样的钱全投 VOO」'+(df>=0?'多 ':'少 ')+usd(Math.abs(df))+'。')+'</strong>这是只算价格。两边都算股息,'+(dY>=0?'多':'少')+' <strong>'+usd(Math.abs(dY))+'</strong>'+(ib>0?(Math.abs(dY/ib)<0.0005?',不到'+(ib>d.F?'累计买入':'累计投入')+'的 0.1%':',相当于'+(ib>d.F?'累计买入':'累计投入')+'的 '+pc(Math.abs(dY/ib)*100,1)):'')+'。');
+    var bm=dvMiss().length+(hasTrades()?dvTodo().length:0);if(bm)tx.push('你有 '+bm+' 笔分红可能还没记,VOO 那边却算了,所以含股息这个数对你不公平。<a class="lk" href="#income" data-dvgo>去补上</a>');
     if(d.age>14)tx.push('VOO 的价格停在 '+d.pe+',比这次净值早 '+d.age+' 天,结果比较粗略。在首页更新价格就能准一些。');
     if(d.early)tx.push('有 '+d.early+' 笔买卖早于 2024 年 1 月底,更早的 VOO 价格这里没有,按 2024 年 1 月底的算。');
     if(S.tx.some(function(r){return r.ob&&r.date<=d.dEnd;}))tx.push('以前买的那几笔都算在你填的那一天,其实是分几次买的话,会有出入。');
@@ -16256,7 +16390,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('ccFoot').innerHTML='<tr><td>全年合计</td><td class="num"><strong>'+usd(ts.out)+'</strong></td><td class="num">'+usd(ts.dca)+'</td><td class="num">'+sgn(ts.ex)+'</td><td class="num">'+usd2(ts.dv)+'</td><td></td></tr>';
     var tx=[],cm0=rows[0].m,bt=isSample()?{n:0,a:0}:hrMonth(cm0),dv0=!isSample()&&hasTrades()&&DV.some(function(x){return x[1].slice(0,7)===cm0;})&&T.every(function(t){return !(shAt(t,cm0+'-20')>0);});
     if(!(d.dca>0)&&!S.cf.length)tx.push('「定投计划」里还没有每月金额,这张表只有股息和事项。');
-    else tx.push(rows[0].m+' 到 '+rows[11].m+' 预计投入 <strong>'+usd(ts.dca+ts.ex)+'</strong>'+(Math.abs(ts.ex)>=0.5?'(其中额外 '+sgn(ts.ex)+')':'')+',税后股息约 '+usd2(ts.dv)+(d.dca>0?',以后每个月买进的也算在内':'')+'。');
+    else tx.push(rows[0].m+' 到 '+rows[11].m+' 预计投入 <strong>'+usd(ts.dca+ts.ex)+'</strong>'+(Math.abs(ts.ex)>=0.5?'(其中额外 '+sgn(ts.ex)+')':'')+''+(ts.dv>=0.005?',税后股息约 '+usd2(ts.dv)+(d.dca>0?',以后每个月买进的也算在内':''):'')+'。');
     if(tight>=0&&!flat&&rows[tight].out>0)tx.push('最紧的是 <strong>'+rows[tight].m+'</strong>,净投入 '+usd(rows[tight].out)+(rows[tight].extra>0.5?',其中有 '+usd(rows[tight].extra)+' 是你加的额外投入':'')+'。');
     else if(d.dca>0)tx.push('每个月差不多,没有特别紧的。');
     if(rows[ms].ev.length>=3)tx.push(rows[ms].m+' 要办的事最多('+rows[ms].ev.length+' 件)。');
@@ -16443,7 +16577,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var a=d.rows[0],z=d.rows[d.n],tot=totalCur(),mv=0;
     T.forEach(function(t){var x=d.we[t]-d.w0[t];if(x>0)mv+=x;});
     var fx=S.dca.fx>0?S.dca.fx:1,yr=Math.round(Math.max(0,S.dca.amt))/fx*12,tx=[];
-    tx.push('<span class="ro0">从现在到 <strong>'+d.Yt+'</strong> 年,一共 '+d.n+' 年。</span>年化波动从 '+pc(a.sd*100,1)+' 变到 <strong>'+pc(z.sd*100,1)+'</strong>,预期年化从 '+pc(a.mu*100,2)+' 变到 <strong>'+pc(z.mu*100,2)+'</strong>('+(Math.abs(z.mu-a.mu)<5e-5?'一样':(z.mu>=a.mu?'多':'少')+' '+Math.abs((z.mu-a.mu)*100).toFixed(2)+' 个点')+'),最差情景从 '+sg(a.worst,1)+' 变到 <strong>'+sg(z.worst,1)+'</strong>。');
+    tx.push('<span class="ro0">从现在到 <strong>'+d.Yt+'</strong> 年,一共 '+d.n+' 年。</span>年化波动从 '+pc(a.sd*100,1)+' 变到 <strong>'+pc(z.sd*100,1)+'</strong>,预期年化从 '+pc(a.mu*100,2)+' 变到 <strong>'+pc(z.mu*100,2)+'</strong>('+(Math.abs(z.mu-a.mu)<5e-5?'一样':(z.mu>=a.mu?'多':'少')+' '+Math.abs((z.mu-a.mu)*100).toFixed(2)+' 个点')+'),最差情景从 '+sg(a.worst,1)+' 变到 <strong>'+sg(z.worst,1)+'</strong>。'+(z.sd>a.sd+0.005?'<strong>这条路是越走越猛的,</strong>和「离目标越近越稳」正好相反。想变稳,把目标年份的 SGOV 调高。':''));
     if(tot>0&&mv>0)tx.push('按现在的市值,一共要挪约 <strong>'+usd(tot*mv)+'</strong>('+pc(mv*100,1)+'),平均每年 '+usd(tot*mv/d.n)+'。'+(yr>0?'每年定投的 '+usd(yr)+' 先补低配,能少卖一部分。':''));
     else if(mv<=0)tx.push('目标年份的配比和现在的目标一样,没有要挪的。');
     $('gdNote').innerHTML=tx.join(' ');
@@ -16557,8 +16691,9 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     }
     var tx=[];
     tx.push(d.N+' 年后,股息再投资约 <strong>'+usd(last.A)+'</strong>;取走花掉,账户加拿到的股息共 <strong>'+usd(last.tot)+'</strong>。再投资'+(last.diff>=0?'多 ':'少 ')+'<strong>'+usd(Math.abs(last.diff))+'</strong>('+(last.tot>0?pc(Math.abs(last.diff)/last.tot*100,1):'--')+')。');
-    tx.push('股息率约 '+pc(d.y*100,2)+(d.mu>0?',占假设总回报的 '+pc(d.y/d.mu*100,0):'')+'。预扣税每年拖慢约 '+pc(d.drag*100,2)+'。');
-    tx.push('第 '+d.N+' 年的税后股息约每月 '+usd(last.divA/12)+'。');
+    if(!(d.y>0))tx=['你的目标里只有不分红的基金,再投不再投没有差别。'+d.N+' 年后都约 <strong>'+usd(last.A)+'</strong>。'];
+    else tx.push('股息率约 '+pc(d.y*100,2)+(d.mu>0?(d.y/d.mu>0.95?',和假设的总回报差不多,几乎全靠分红':',占假设总回报的 '+pc(d.y/d.mu*100,0)):'')+'。预扣税每年拖慢约 '+pc(d.drag*100,2)+'。');
+    if(d.y>0)tx.push('第 '+d.N+' 年的税后股息约每月 '+usd(last.divA/12)+'。');
     $('dpNote').innerHTML=tx.join(' ');
     $('dpBody').innerHTML=rows.map(function(r){
       return '<tr><td class="num">'+r.y+'</td><td class="num">'+usd(r.A)+'</td><td class="num">'+usd(r.B)+'</td><td class="num">'+usd(r.cash)+'</td><td class="num">'+usd(r.tot)+'</td>'+(Math.abs(r.diff)<r.tot*0.001?'<td class="num">差不多</td></tr>':'<td class="num '+(r.diff>=0?'pos':'neg')+'">'+(r.diff>=0?'+':'-')+usd(Math.abs(r.diff))+'</td></tr>');
@@ -16819,7 +16954,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var tx=['<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>一次性投入,持有 1 年亏钱的概率约 <strong>'+pc(a1.lose*100,0)+'</strong>,5 年 '+pc(a5.lose*100,0)+',10 年 '+pc(a10.lose*100,0)+',20 年 '+pc(a20.lose*100,0)+'。'];
     if(safe)tx.push(safe.m>12?'亏钱的概率降到 10% 以下,大约要持有 <strong>'+hzYrs(safe.m)+'</strong>。':'只拿 1 年,亏钱的概率就不到 10%。');
     else tx.push('即使持有 20 年,亏钱的概率也还在 10% 以上。');
-    if(st[0].b)tx.push('每月定投的话,持有 10 年亏钱的概率是 '+pc(st[3].b.lose*100,0)+'。钱是陆续投进去的,平均只待了一半时间,所以不比一次性更不容易亏。');
+    if(st[0].b)tx.push('每月定投的话,持有 10 年亏钱的概率是 '+pc(st[3].b.lose*100,0)+'。'+(Math.max(st[3].b.lose,a10.lose)<0.005?'两种投法都几乎不会亏。':st[3].b.lose<a10.lose-0.005?'比一次性少一些:分很多次买,不会全买在高点。':'钱是陆续投进去的,平均只待了一半时间,所以不比一次性更不容易亏。'));
     else tx.push('「定投计划」里还没填每月金额,所以每月定投那三列先空着。');
     if(S.real)tx.push('(按今天的钱算)');
     $('hzNote').innerHTML=tx.join(' ');
@@ -16854,7 +16989,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var Q=[['亏钱(一年后低于现在)',function(v){return v<0;},0],['跌超 10%',function(v){return v<-0.1;},-0.1],['跌超 20%',function(v){return v<-0.2;},-0.2],['跌超你的承受线 '+Math.round(X*100)+'%',function(v){return v<-X;},-X],['跌超 40%',function(v){return v<-0.4;},-0.4],['涨超 20%',function(v){return v>0.2;},0.2],['涨超 40%',function(v){return v>0.4;},0.4]];
     $('yrProb').innerHTML=Q.map(function(x){var s=share(x[1]);return '<tr><td>'+x[0]+'</td><td class="num" data-l="概率"><strong>'+ppT(s*100,0)+'</strong></td><td class="num" data-l="大约相当于">'+(x[2]===0?'--':M(x[2]))+'</td></tr>';}).join('');
     var over=share(function(v){return v<-X;}),loss=share(function(v){return v<0;});
-    $('yrNote').innerHTML='<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>一年下来中位约 <strong>'+sg(st.med*100,0)+'</strong>,大约 '+pc(loss*100,0)+' 的年份是亏的。最差的 10% 年份跌 <strong>'+pc(-st.p10*100,0)+'</strong> 以上'+(tot>0?'(按现在的 '+usd(tot)+' 算,约 '+usd(-st.p10*tot)+')':'')+'。跌得比你写的承受线(-'+Math.round(X*100)+'%)还多的年份约 <strong>'+pc(over*100,0)+'</strong>'+(over>0.1?',超过十分之一,值得回「承受度」看看这条线定得是否现实':'')+'。'+(S.real?'(按今天的钱算)':'');
+    $('yrNote').innerHTML='<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>一年下来中位约 <strong>'+sg(st.med*100,0)+'</strong>,大约 '+pc(loss*100,0)+' 的年份是亏的。最差的 10% 年份'+(st.p10>=0?'也不亏,只是涨不到 <strong>'+pc(st.p10*100,1)+'</strong>'+(tot>0?'(按现在的 '+usd(tot)+' 算,不到 '+usd(st.p10*tot)+')':''):'跌 <strong>'+pc(-st.p10*100,0)+'</strong> 以上'+(tot>0?'(按现在的 '+usd(tot)+' 算,约 '+usd(-st.p10*tot)+')':''))+'。跌得比你写的承受线(-'+Math.round(X*100)+'%)还多的年份约 <strong>'+pc(over*100,0)+'</strong>'+(over>0.1?',超过十分之一,值得回「承受度」看看这条线定得是否现实':'')+'。'+(S.real?'(按今天的钱算)':'');
   }
   /* ---------- streaks of bad years / how long a monthly plan sits under water ---------- */
   var stCache={key:'',res:null};
@@ -16904,6 +17039,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     var R2=stGet(mu,rk.sd),cols=[0,1],rows=[];
     function R(label,f){rows.push('<tr><td>'+label+'</td>'+cols.map(function(h,i){return '<td class="num" data-l="'+(h===0?'10':'20')+' 年里">'+f(h)+'</td>';}).join('')+'</tr>');}
     function P(x){return '<span class="'+(x<0?'neg':'pos')+'">'+sg(x*100,0)+'</span>';}
+    function stM(x){return x<0.005?'不到 1%':'<span class="neg">-'+pc(x*100,0)+'</span>';}
     R('亏的年份有几个(中位)',function(h){return '<strong>'+stQ(R2.lossN[h],0.5)+'</strong> 个,共 '+(h===0?10:20)+' 年';});
     R('最差的一年:中位',function(h){return P(stQ(R2.worst[h],0.5));});
     R('最差的一年:差的 10% 路径',function(h){return P(stQ(R2.worst[h],0.1));});
@@ -16911,11 +17047,11 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     R('至少有一年跌超 30% 的概率',function(h){return pc(stShare(R2.n30[h])*100,0);});
     R('出现连续 2 年亏损的概率',function(h){return pc(stShare(R2.run2[h])*100,0);});
     R('出现连续 3 年亏损的概率',function(h){return pc(stShare(R2.run3[h])*100,0);});
-    R('最大回撤:中位',function(h){return '<span class="neg">-'+pc(stQ(R2.mdd[h],0.5)*100,0)+'</span>';});
-    R('最大回撤:差的 10% 路径',function(h){return '<span class="neg">-'+pc(stQ(R2.mdd[h],0.9)*100,0)+'</span>';});
+    R('最大回撤:中位',function(h){return stM(stQ(R2.mdd[h],0.5));});
+    R('最大回撤:差的 10% 路径',function(h){return stM(stQ(R2.mdd[h],0.9));});
     $('stkBody').innerHTML=rows.join('');
     var a=R2.lossN[1],md=stQ(R2.mdd[1],0.5),w20=stQ(R2.worst[1],0.5);
-    $('stkNote').innerHTML='<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>20 年里中位约有 <strong>'+stQ(a,0.5)+'</strong> 年是亏的,最差的一年中位约 <strong>'+sg(w20*100,0)+'</strong>;'+pc(stShare(R2.n20[1])*100,0)+' 的路径至少有一年跌超 20%,'+pc(stShare(R2.run2[1])*100,0)+' 会遇到连续两年亏损。从最高点往下最深的一段,中位约跌 <strong>'+pc(md*100,0)+'</strong>。中间会有几次让你想放弃,先有准备。'+(S.real?'(按今天的钱算)':'');
+    $('stkNote').innerHTML='<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>20 年里'+(stQ(a,0.5)>0?'中位约有 <strong>'+stQ(a,0.5)+'</strong> 年是亏的':'<strong>多半没有一年是亏的</strong>')+',最差的一年中位约 <strong>'+sg(w20*100,0)+'</strong>;'+pc(stShare(R2.n20[1])*100,0)+' 的路径至少有一年跌超 20%,'+pc(stShare(R2.run2[1])*100,0)+' 会遇到连续两年亏损。从最高点往下最深的一段,中位'+(md<0.005?'不到 1%。':'约跌 <strong>'+pc(md*100,0)+'</strong>。'+(md>=0.1?'中间会有几次让你想放弃,先有准备。':''))+(S.real?'(按今天的钱算)':'');
   }
   function updUw(w,rk){
     var mu=0;
@@ -16928,7 +17064,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('uwBody').innerHTML=rows.join('');
     var a=R2.uwH.indexOf(120);
     var hasD=S.dca.amt>0;
-    $('uwNote').innerHTML='<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>每月定投 10 年,有 <strong>'+pc(stShare(R2.e10[a])*100,0)+'</strong> 的路径账面曾经亏超 10%,最长连续亏的时间中位约 <strong>'+mTxt(stQ(R2.run[a],0.5))+'</strong>,运气差的 10% 路径要亏 <strong>'+mTxt(stQ(R2.run[a],0.9))+'</strong> 以上;到第 10 年末账面还亏的约 '+pc(stShare(R2.endU[a])*100,0)+'。'+(hasD?'':'「定投计划」里还没填每月金额,这里按「每月投同样的一份」算,比例不受金额影响。')+(S.real?'(按今天的钱算)':'');
+    $('uwNote').innerHTML='<span class="ro0">按预期年化 <strong>'+pc(mu*100,1)+'</strong>、波动 <strong>'+pc(rk.sd*100,1)+'</strong>:</span>每月定投 10 年,有 <strong>'+pc(stShare(R2.e10[a])*100,0)+'</strong> 的路径账面曾经亏超 10%,'+(stQ(R2.run[a],0.9)>0?'最长连续亏的时间中位'+(stQ(R2.run[a],0.5)>0?'约 <strong>'+mTxt(stQ(R2.run[a],0.5))+'</strong>':'不到 1 个月')+',运气差的 10% 路径要亏 <strong>'+mTxt(stQ(R2.run[a],0.9))+'</strong> 以上;':'账面几乎一直不亏;')+'到第 10 年末账面还亏的约 '+pc(stShare(R2.endU[a])*100,0)+'。'+(hasD?'':'「定投计划」里还没填每月金额,这里按「每月投同样的一份」算,比例不受金额影响。')+(S.real?'(按今天的钱算)':'');
   }
   /* ---------- SGOV rate scenarios / monthly move distribution / drop playbook ---------- */
   function nCdf2(z){
@@ -17181,7 +17317,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     }
     $('dfBody').innerHTML=rows.join('');
     var medY=stQ(R2.out[3],0.5);
-    $('dfNote').innerHTML='<span class="ro0">按每月 <strong>'+usd(b.c)+'</strong>、'+b.Y+' 年、预期年化 <strong>'+pc(b.mu*100,1)+'</strong>、SGOV <strong>'+pc(b.rc*100,1)+'</strong>:</span>每月投,终值中位约 <strong>'+usd(med0)+'</strong>;攒到每年投一次,中位约 <strong>'+usd(medY)+'</strong>('+(medY>=med0?'多':'少')+' '+pc(Math.abs(medY/med0-1)*100,1)+')。'+(b.mu>b.rc?'预期收益高于 SGOV 的时候,钱早进市场预期更好,但差距有限。':'这组假设里 SGOV 不比组合差,所以攒着投没有损失。');
+    $('dfNote').innerHTML='<span class="ro0">按每月 <strong>'+usd(b.c)+'</strong>、'+b.Y+' 年、预期年化 <strong>'+pc(b.mu*100,1)+'</strong>、SGOV <strong>'+pc(b.rc*100,1)+'</strong>:</span>每月投,终值中位约 <strong>'+usd(med0)+'</strong>;攒到每年投一次,中位约 <strong>'+usd(medY)+'</strong>('+(medY>=med0?'多':'少')+' '+pc(Math.abs(medY/med0-1)*100,1)+')。'+(b.mu>b.rc&&medY>=med0?'波动太大,涨跌会吃掉收益,中位并不比放 SGOV 强,所以晚点投进去没吃亏。':b.mu>b.rc?'预期收益高于 SGOV 的时候,钱早进市场预期更好,但差距有限。':'这组假设里 SGOV 不比组合差,所以攒着投没有损失。');
   }
   function updInflWhy(w){
     var i0=Math.max(0,S.infl),lo=Math.max(0,i0-1),hi=i0+1.5,ys=[5,10,20,30],mu=0;
@@ -17360,6 +17496,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     $('raBody').innerHTML=rows.join('');
     var t='<span class="ro0">偏离线 <strong>'+sb+' 个点</strong>:</span>10 年平均触发 '+mine.mean.toFixed(1)+' 次,';
     t+=mine.mean>0.05?'每次平均卖出约 <strong>'+usd(mine.avgUsd)+'</strong>(占组合约 '+pc(mine.avgPct,1)+'),10 年累计卖出的中位约 <strong>'+usd(mine.totMed)+'</strong>。':'基本不会触发。';
+    if(T.filter(function(t){return w[t]>0;}).length<2)t='目标里只有一只基金,不会偏离,也就不用卖。';
     t+=' 起点 '+usd(D.q.init)+',每月投入 '+usd(D.q.c)+'。';
     $('raNote').innerHTML=t;
   }
@@ -17416,7 +17553,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   function updWdOrder(w,rk){
     var q=woQ(w,rk);
     if(!q){$('woNote').textContent='先在「提取规划」里填起始金额和每年取多少,这里才能算。';$('woBody').innerHTML='';return;}
-    if(q.none){$('woNote').textContent='你的目标配置里 SGOV 是 0%(或只有 SGOV),三种取款顺序没有区别,这里没得比。想看留一笔现金缓冲的效果,看上面的「提取阶段的 SGOV 缓冲」。';$('woBody').innerHTML='';return;}
+    if(q.none){$('woNote').textContent=(w.SGOV>0?'你的目标里只有 SGOV':'你的目标里没有 SGOV')+',三种取款顺序没有区别,这里没得比。想看留一笔现金缓冲的效果,看上面的「提取阶段的 SGOV 缓冲」。';$('woBody').innerHTML='';return;}
     var rs=woCalc(q);
     $('woBody').innerHTML=rs.map(function(x,k){
       return '<tr'+(k===0?' style="font-weight:600"':'')+'><td>'+WO[k]+'</td><td class="num" data-l="撑满年限的概率">'+okp(x.ok*100)+'</td><td class="num" data-l="最后剩下(中位)">'+usd(x.med)+'</td><td class="num" data-l="差的 10% 路径">'+usd(x.p10)+'</td></tr>';
@@ -17791,7 +17928,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
   }
   function nsLine(w,c0){
     var c=c0||CUR[S.dca.cur]||CUR.CNY,x=nsCalc(w,S.ns);
-    return '压力情景('+nsDesc(S.ns)+'):净资产约 '+(x.NW<0?'-':'')+n0(Math.abs(x.NW))+' '+c.u+(x.NW0>0?'(少 '+pc(x.loss/x.NW0*100,1)+')':'')+(x.mo!==null?',流动资产够撑约 '+x.mo.toFixed(1)+' 个月':'');
+    return '压力情景('+nsDesc(S.ns)+'):净资产约 '+(x.NW<0?'-':'')+n0(Math.abs(x.NW))+' '+c.u+(x.NW0>0?'(少 '+pc(x.loss/x.NW0*100,1)+')':'')+(x.mo!==null?',流动资产够撑约 '+moDn(x.mo)+' 个月':'');
   }
   function dpLine(){
     var c=CUR[S.dca.cur]||CUR.CNY,d=dpCalc();
@@ -18833,7 +18970,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     else if(k==='lgS'){lgS=(el.value==='buy'||el.value==='sell'||el.value==='div')?el.value:'';lgPage=1;}
     else if(k==='lgFrom'){lgFrom=DATE_RE.test(el.value)?el.value:'';lgPage=1;}
     else if(k==='lgTo'){lgTo=DATE_RE.test(el.value)?el.value:'';lgPage=1;}
-    else if(k==='lkT')lkT=T.indexOf(el.value)>=0?el.value:'VOO';
+    else if(k==='lkT'){lkT=T.indexOf(el.value)>=0?el.value:'VOO';lkU=true;}
     else if(k==='faT')faT=T.indexOf(el.value)>=0?el.value:'IBIT';
     else if(k==='lkAmt')lkAmt=String(el.value||'');
     else if(k==='lkPx')lkPx=String(el.value||'');
@@ -19003,7 +19140,7 @@ try{var o=JSON.parse(localStorage.getItem('portfolio-lens-hs-v1')||'null'),m=o&&
     }else if(a==='hpSave'){
       S.hp.my=S.hs.slice(0,80);S.hp.myp=S.pn.slice(0,6);S.hp.seen=true;
     }else if(a==='resetAll'){
-      RS0=JSON.parse(JSON.stringify(settingsObj()));var keepTx=S.tx,keepNav=S.nav,keepLib=S.lib;lastImp=null;updImpUndo();S=defaults();S.tx=keepTx;S.nav=keepNav;S.lib=keepLib;syncInputs();$('rsUndo').hidden=false;
+      RS0=JSON.parse(JSON.stringify(settingsObj()));var keepTx=S.tx,keepNav=S.nav,keepLib=S.lib,keepSpl=S.spl;lastImp=null;updImpUndo();S=defaults();S.spl=keepSpl;S.tx=keepTx;S.nav=keepNav;S.lib=keepLib;syncInputs();$('rsUndo').hidden=false;
     }else if(a==='rsUndo'){
       if(RS0){applySettings(RS0);RS0=null;syncInputs();}$('rsUndo').hidden=true;
     }else if(a==='syncCur'&&hasTrades()&&obGap().more.length){
